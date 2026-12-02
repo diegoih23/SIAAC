@@ -97,11 +97,14 @@ export default function ZonesPage() {
       </header>
 
       {showForm && (
-        <Card title={editing ? "Editar zona" : "Registrar zona"}>
-          <button type="button" className="btn btn-ghost" onClick={closeForm}><X size={16} /> Cancelar</button>
-          <form className="form-grid form-inline" onSubmit={submit}>
-            <label>Código<input required value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="Z-01" /></label>
-            <label>Nombre<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
+        <Card title={editing ? "Editar zona" : "Registrar zona"} subtitle="Define el lote y ubícalo en el mapa para monitorearlo fácilmente.">
+          <div className="create-form-head">
+            <span className="form-step"><span>1</span> Datos de la zona</span>
+            <button type="button" className="btn btn-ghost" onClick={closeForm}><X size={16} /> Cancelar</button>
+          </div>
+          <form className="form-grid form-inline create-form" onSubmit={submit}>
+            <label>Código <span className="required-mark">*</span><input required value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })} placeholder="Z-01" /></label>
+            <label>Nombre <span className="required-mark">*</span><input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Ej. Invernadero norte" /></label>
             <label>Cultivo
               <select value={form.crop} onChange={(e) => setForm({ ...form, crop: e.target.value })}>
                 <option value="">Sin cultivo</option>
@@ -122,8 +125,8 @@ export default function ZonesPage() {
               longitude={form.longitude}
               onChange={(latitude, longitude) => setForm({ ...form, latitude, longitude })}
             />
-            <label className="form-field-wide">Descripción<textarea rows="3" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></label>
-            <button className="btn btn-primary" disabled={saving}>{saving ? "Guardando…" : editing ? "Guardar cambios" : "Guardar"}</button>
+            <label className="form-field-wide">Descripción<textarea rows="3" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Añade una breve descripción o instrucciones para este lote…" /></label>
+            <div className="form-actions"><small><span className="required-mark">*</span> Campo obligatorio</small><button className="btn btn-primary" disabled={saving}>{saving ? "Guardando…" : editing ? "Guardar cambios" : "Crear zona"} <span>→</span></button></div>
           </form>
         </Card>
       )}

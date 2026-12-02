@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Cpu, Plus, RefreshCw, Wifi } from "lucide-react";
+import { Cpu, Plus, RefreshCw, Wifi, X } from "lucide-react";
 import Card from "../../../components/ui/Card";
 import EmptyState from "../../../components/ui/EmptyState";
 import StatusBadge from "../../../components/ui/StatusBadge";
@@ -42,8 +42,12 @@ export default function DevicesPage() {
 
       {showForm && (
         <Card title="Nuevo dispositivo" subtitle="La API key se genera automáticamente al guardar.">
-          <form className="form-grid form-inline" onSubmit={submit}>
-            <label>Nombre<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
+          <div className="create-form-head">
+            <span className="form-step"><span>1</span> Configuración del equipo</span>
+            <button type="button" className="btn btn-ghost" onClick={() => setShowForm(false)}><X size={16} /> Cancelar</button>
+          </div>
+          <form className="form-grid form-inline create-form" onSubmit={submit}>
+            <label>Nombre <span className="required-mark">*</span><input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Ej. Cámara entrada norte" /></label>
             <label>Tipo
               <select value={form.device_type} onChange={(e) => setForm({ ...form, device_type: e.target.value })}>
                 <option value="ESP32">ESP32</option>
@@ -51,14 +55,14 @@ export default function DevicesPage() {
                 <option value="CAMERA">Cámara IP</option>
               </select>
             </label>
-            <label>Serie<input required value={form.serial_number} onChange={(e) => setForm({ ...form, serial_number: e.target.value })} /></label>
+            <label>Número de serie <span className="required-mark">*</span><input required value={form.serial_number} onChange={(e) => setForm({ ...form, serial_number: e.target.value })} placeholder="Ej. ESP32-001" /></label>
             <label>Zona
               <select value={form.zone} onChange={(e) => setForm({ ...form, zone: e.target.value })}>
                 <option value="">Sin zona</option>
                 {zones.map((zone) => <option key={zone.id} value={zone.id}>{zone.code} - {zone.name}</option>)}
               </select>
             </label>
-            <button className="btn btn-primary">Guardar</button>
+            <div className="form-actions"><small><span className="required-mark">*</span> Campo obligatorio</small><button className="btn btn-primary">Registrar dispositivo <span>→</span></button></div>
           </form>
         </Card>
       )}

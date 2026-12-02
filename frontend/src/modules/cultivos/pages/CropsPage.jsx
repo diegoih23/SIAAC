@@ -97,12 +97,15 @@ export default function CropsPage() {
       </header>
 
       {showForm && (
-        <Card title={editing ? "Editar cultivo" : "Registrar cultivo"}>
-          <button type="button" className="btn btn-ghost" onClick={closeForm}><X size={16} /> Cancelar</button>
-          <form className="form-grid form-inline" onSubmit={submit}>
-            <label>Nombre<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
-            <label>Variedad<input value={form.variety} onChange={(e) => setForm({ ...form, variety: e.target.value })} /></label>
-            <label>Nombre científico<input value={form.scientific_name} onChange={(e) => setForm({ ...form, scientific_name: e.target.value })} /></label>
+        <Card title={editing ? "Editar cultivo" : "Registrar cultivo"} subtitle="Completa los datos principales para organizar tu siembra.">
+          <div className="create-form-head">
+            <span className="form-step"><span>1</span> Información del cultivo</span>
+            <button type="button" className="btn btn-ghost" onClick={closeForm}><X size={16} /> Cancelar</button>
+          </div>
+          <form className="form-grid form-inline create-form" onSubmit={submit}>
+            <label>Nombre <span className="required-mark">*</span><input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Ej. Tomate cherry" /></label>
+            <label>Variedad<input value={form.variety} onChange={(e) => setForm({ ...form, variety: e.target.value })} placeholder="Ej. Mónica" /></label>
+            <label>Nombre científico<input value={form.scientific_name} onChange={(e) => setForm({ ...form, scientific_name: e.target.value })} placeholder="Ej. Solanum lycopersicum" /></label>
             <label>Fecha de siembra<input type="date" value={form.planting_date} onChange={(e) => setForm({ ...form, planting_date: e.target.value })} /></label>
             <label>Fecha de cosecha<input type="date" value={form.harvest_date} onChange={(e) => setForm({ ...form, harvest_date: e.target.value })} /></label>
             <label>Estado
@@ -130,8 +133,8 @@ export default function CropsPage() {
               </select>
               <small className="muted">Mantén Ctrl/Cmd para seleccionar varios usuarios.</small>
             </label>}
-            <label className="form-field-wide">Descripción<textarea rows="3" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></label>
-            <button className="btn btn-primary" disabled={saving}>{saving ? "Guardando…" : editing ? "Guardar cambios" : "Guardar"}</button>
+            <label className="form-field-wide">Descripción<textarea rows="3" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Añade notas sobre la siembra, cuidados o características…" /></label>
+            <div className="form-actions"><small><span className="required-mark">*</span> Campo obligatorio</small><button className="btn btn-primary" disabled={saving}>{saving ? "Guardando…" : editing ? "Guardar cambios" : "Crear cultivo"} <span>→</span></button></div>
           </form>
         </Card>
       )}
