@@ -2,9 +2,13 @@ import { useState } from "react";
 import Card from "../../../components/ui/Card";
 import { useAuthStore } from "../../../store/authStore";
 import authService from "../services/authService";
+import { useOutletContext } from "react-router-dom";
+import { useFeedback } from "../../../components/ui/Feedback";
 
 export default function ProfilePage() {
   const { user, fetchMe } = useAuthStore();
+  const { density, reducedMotion, changeDensity, changeMotion } = useOutletContext();
+  const { run, notify } = useFeedback();
   const [form, setForm] = useState({
     first_name: user?.first_name || "",
     last_name: user?.last_name || "",
@@ -12,34 +16,27 @@ export default function ProfilePage() {
     phone: user?.phone || "",
   });
   const [passwords, setPasswords] = useState({ current_password: "", new_password: "" });
-  const [message, setMessage] = useState("");
   const [twoFactor, setTwoFactor] = useState(Boolean(user?.two_factor_enabled));
 
   const saveProfile = async (event) => {
     event.preventDefault();
-    await authService.updateProfile(form);
+    if (!await run(() => authService.updateProfile(form), "Perfil actualizado.")) return;
     await fetchMe();
-    setMessage("Perfil actualizado.");
   };
 
   const changePassword = async (event) => {
     event.preventDefault();
-    try {
-      await authService.changePassword(passwords);
-      setMessage("Contraseña actualizada. Vuelve a iniciar sesión.");
+    if (await run(() => authService.changePassword(passwords), "Contraseña actualizada. Vuelve a iniciar sesión.")) {
       setPasswords({ current_password: "", new_password: "" });
-    } catch (error) {
-      setMessage(JSON.stringify(error.response?.data || "Error al actualizar."));
     }
   };
 
   const toggleTwoFactor = async () => {
-    try {
-      const { data } = await authService.toggleTwoFactor(!twoFactor);
+    const response = await run(() => authService.toggleTwoFactor(!twoFactor));
+    if (response) {
+      const { data } = response;
       setTwoFactor(data.two_factor_enabled);
-      setMessage(data.two_factor_enabled ? "Autenticación de dos factores activada." : "Autenticación de dos factores desactivada.");
-    } catch (error) {
-      setMessage(error.response?.data?.detail || "No se pudo actualizar la seguridad.");
+      notify(data.two_factor_enabled ? "Autenticación de dos factores activada." : "Autenticación de dos factores desactivada.");
     }
   };
 
@@ -52,9 +49,14 @@ export default function ProfilePage() {
         </div>
       </header>
 
-      {message && <div className="alert alert-info">{message}</div>}
 
       <div className="grid-2">
+        <Card title="Apariencia" subtitle="Preferencias para este navegador">
+          <div className="form-grid">
+            <label>Espaciado del panel<select value={density} onChange={(e) => changeDensity(e.target.value)}><option value="comfortable">Cómodo</option><option value="compact">Compacto</option></select></label>
+            <label className="motion-choice"><input type="checkbox" checked={reducedMotion} onChange={(e) => changeMotion(e.target.checked)} /> Reducir animaciones</label>
+          </div>
+        </Card>
         <Card title="Datos personales" subtitle={`Rol: ${user?.role || "—"}`}>
           <form className="form-grid" onSubmit={saveProfile}>
             <label>Nombre<input value={form.first_name} onChange={(e) => setForm({ ...form, first_name: e.target.value })} /></label>
@@ -79,7 +81,7 @@ export default function ProfilePage() {
               <strong>Autenticación de dos factores</strong>
               <p className="muted">Solicitar un código al iniciar sesión.</p>
             </div>
-            <button type="button" className={`toggle-switch ${twoFactor ? "on" : ""}`} onClick={toggleTwoFactor} aria-pressed={twoFactor}>
+            <button type="button" className={`toggle-switch ${twoFactor ? "on" : ""}`} onClick={toggleTwoFactor} aria-pressed={twoFactor} aria-label="Autenticación de dos factores">
               <span />
             </button>
           </div>

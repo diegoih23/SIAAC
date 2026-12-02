@@ -1,67 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { Navigate } from "react-router-dom";
-import { Eye, EyeOff, LockKeyhole, Moon, Radio, ShieldCheck, Sprout, Sun } from "lucide-react";
+import { Link, Navigate, useNavigate } from "react-router-dom";
+import happyOwl from "../../../assets/buho.svg";
+import { ArrowLeft, Eye, EyeOff, LockKeyhole, Moon, Radio, ShieldCheck, Sprout, Sun } from "lucide-react";
 import { useAuthStore } from "../../../store/authStore";
 import authService from "../services/authService";
+import { useTheme } from "../../../hooks/useTheme";
+import { FeedbackMessage, FeedbackProvider } from "../../../components/ui/Feedback";
+import { requestMessage } from "../../../utils/requestMessage";
+import { LogoSiaac, BuhoVigilante } from "../../../components/ui/BrandArtwork";
 
 const PENDING_EMAIL_VERIFICATION_KEY = "siaac-pending-email-verification";
-
-function LogoSiaac() {
-  return (
-    <div className="siaac-logo" aria-label="Logo SIAAC">
-      <svg viewBox="0 0 64 64" role="img">
-        <defs>
-          <linearGradient id="logoLeaf" x1="0" x2="1" y1="1" y2="0">
-            <stop offset="0" stopColor="#62d795" />
-            <stop offset="1" stopColor="#c2ed93" />
-          </linearGradient>
-        </defs>
-        <path d="M31 52V29" fill="none" stroke="#e6f8d2" strokeLinecap="round" strokeWidth="3.5" />
-        <path d="M31 37C18 37 12 29 13 18c11 0 18 7 18 19Z" fill="url(#logoLeaf)" />
-        <path d="M31 29C31 17 40 10 53 11c0 11-8 18-22 18Z" fill="#8ae2a8" />
-        <path d="M19 50c8 4 19 4 27 0" fill="none" opacity=".6" stroke="#b8e8b4" strokeLinecap="round" strokeWidth="2" />
-        <circle cx="31" cy="53" r="3" fill="#f0c873" />
-      </svg>
-    </div>
-  );
-}
-
-function BuhoVigilante({ passwordFocused, usernameFocused }) {
-  return (
-    <div className={`mascot ${passwordFocused ? "mascot-password" : ""} ${usernameFocused ? "mascot-username" : ""}`} aria-hidden="true">
-      <div className="mascot-signal signal-one" />
-      <div className="mascot-signal signal-two" />
-      <svg viewBox="0 0 220 190" role="presentation">
-        <defs>
-          <linearGradient id="owlBody" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stopColor="#536b80" />
-            <stop offset="1" stopColor="#1d2d42" />
-          </linearGradient>
-          <linearGradient id="owlChest" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#f5e9d4" />
-            <stop offset="1" stopColor="#cdb99c" />
-          </linearGradient>
-        </defs>
-        <ellipse cx="110" cy="166" rx="64" ry="11" fill="#0a1727" opacity=".5" />
-        <path d="M56 148c-9-29-6-74 18-101C87 27 101 22 110 22s23 5 36 25c24 27 27 72 18 101-13 21-95 21-108 0Z" fill="url(#owlBody)" />
-        <path d="M75 55 59 21l34 22M145 55l16-34-34 22" fill="#324960" />
-        <path d="M68 55c-11 5-18 19-14 33 10 32 45 38 56 9 11 29 46 23 56-9 4-14-3-28-14-33-12-5-30 1-42 14-12-13-30-19-42-14Z" fill="#d6c5a9" />
-        <circle cx="84" cy="79" r="20" fill="#f6f0e5" />
-        <circle cx="136" cy="79" r="20" fill="#f6f0e5" />
-        <circle cx="85" cy="80" r="9" fill="#112236" className="mascot-eye" />
-        <circle cx="135" cy="80" r="9" fill="#112236" className="mascot-eye" />
-        <circle cx="88" cy="76" r="3" fill="#fff" />
-        <circle cx="138" cy="76" r="3" fill="#fff" />
-        <path d="m101 91 9-9 9 9-9 13Z" fill="#e2a44e" />
-        <path d="M78 121c18-16 46-16 64 0v31H78Z" fill="url(#owlChest)" />
-        <path d="M89 122c7 9 14 13 21 15 7-2 14-6 21-15" fill="none" stroke="#b39a7b" strokeWidth="4" strokeLinecap="round" />
-        <path d="M66 137 45 153l30-5M154 137l21 16-30-5" fill="#465e73" />
-        <circle cx="179" cy="43" r="5" fill="#8de3b0" className="mascot-status-light" />
-      </svg>
-      <span className="mascot-label"><Radio size={12} /> vigilancia activa</span>
-    </div>
-  );
-}
 
 function GoogleLoginButton({ onCredential }) {
   const buttonRef = useRef(null);
@@ -133,7 +81,7 @@ function SegundoFactor({ challenge, onBack }) {
         <div className="otp-inputs" aria-label="Código de doble factor">
           {code.map((digit, index) => <input key={index} ref={(element) => { refs.current[index] = element; }} autoFocus={index === 0} inputMode="numeric" maxLength={1} value={digit} onChange={(event) => updateDigit(index, event.target.value)} aria-label={`Dígito ${index + 1}`} />)}
         </div>
-        {error && <p className="form-error"><LockKeyhole size={14} /> {error}</p>}
+        <FeedbackMessage text={error} />
         <button className="btn btn-primary auth-submit" disabled={loading || verificationSeconds <= 0 || code.join("").length !== 6}>{loading ? "Verificando…" : "Confirmar acceso"}<span>→</span></button>
       </form>
       <p className="auth-foot">El código tiene una vigencia de 2 minutos.</p>
@@ -154,8 +102,7 @@ function RegistroUsuario({ onBack, onRegistered }) {
       const { data } = await authService.register(form);
       onRegistered(data.username, form.email);
     } catch (requestError) {
-      const data = requestError.response?.data;
-      setError(data?.detail || (data && typeof data === "object" ? Object.values(data).flat().join(" ") : "No se pudo crear la cuenta."));
+      setError(requestMessage(requestError, "No se pudo crear la cuenta."));
     } finally { setLoading(false); }
   };
 
@@ -181,7 +128,7 @@ function RegistroUsuario({ onBack, onRegistered }) {
           <label className="auth-field"><span>Contraseña</span><input required type="password" minLength={8} maxLength={128} value={form.password} onChange={(event) => update("password", event.target.value)} placeholder="Mínimo 8 caracteres" /></label>
           <label className="auth-field"><span>Confirmar contraseña</span><input required type="password" minLength={8} maxLength={128} value={form.password_confirm} onChange={(event) => update("password_confirm", event.target.value)} placeholder="Repite la contraseña" /></label>
         </div>
-        {error && <p className="form-error"><LockKeyhole size={14} /> {error}</p>}
+        <FeedbackMessage text={error} />
         <button className="btn btn-primary auth-submit" disabled={loading}>{loading ? "Creando cuenta…" : "Crear cuenta"}<span>→</span></button>
       </form>
       <p className="auth-foot">Tus datos se usarán exclusivamente para gestionar el acceso.</p>
@@ -233,22 +180,22 @@ function VerificacionCorreo({ email, username, onBack, onVerified }) {
   const submit = async (event) => {
     event.preventDefault(); setLoading(true); setError("");
     try { await authService.verifyEmail({ email, code: code.join("") }); onVerified(username); }
-    catch (requestError) { const data = requestError.response?.data; setError(data?.detail || (data && typeof data === "object" ? Object.values(data).flat().join(" ") : "Código no válido.")); }
+    catch (requestError) { setError(requestMessage(requestError, "El código no es válido. Revisa los dígitos y vuelve a intentarlo.")); }
     finally { setLoading(false); }
   };
   const resend = async () => {
     if (resendSeconds > 0) return;
     setLoading(true); setError("");
     try {
-      const { data } = await authService.resendEmailVerification(email);
-      setMessage(data.detail);
+      await authService.resendEmailVerification(email);
+      setMessage("Enviamos un nuevo código. Revisa tu correo.");
       setResendSeconds(60);
       setVerificationSeconds(120);
       setCode(["", "", "", "", "", ""]);
       refs.current[0]?.focus();
     } catch (requestError) {
       const data = requestError.response?.data;
-      setError(data?.detail || "No se pudo reenviar el código.");
+      setError(requestMessage(requestError, "No se pudo reenviar el código."));
       if (data?.retry_after) setResendSeconds(data.retry_after);
     }
     finally { setLoading(false); }
@@ -270,8 +217,7 @@ function VerificacionCorreo({ email, username, onBack, onVerified }) {
         <div className="otp-inputs" aria-label="Código de verificación de correo">
       {code.map((digit, index) => <input key={index} ref={(element) => { refs.current[index] = element; }} autoFocus={index === 0} inputMode="numeric" maxLength={6} value={digit} onChange={(event) => updateDigit(index, event.target.value)} onKeyDown={(event) => handleCodeKey(index, event)} aria-label={`Dígito ${index + 1}`} />)}
         </div>
-        {message && <p className="recovery-message"><ShieldCheck size={14} /> {message}</p>}
-        {error && <p className="form-error"><LockKeyhole size={14} /> {error}</p>}
+        <FeedbackMessage text={error || message} kind={error ? "error" : "info"} />
         <button className="btn btn-primary auth-submit" disabled={loading || verificationSeconds <= 0 || code.join("").length !== 6}>{loading ? "Verificando…" : "Verificar correo"}<span>→</span></button>
         <p className="resend-code">¿No recibiste el código? <button type="button" onClick={resend} disabled={loading || resendSeconds > 0}>{resendSeconds > 0 ? `Reenviar en ${resendSeconds}s` : "Reenviar código"}</button></p>
       </form>
@@ -299,13 +245,6 @@ function RecuperacionPassword({ onBack, onRegister }) {
     return () => window.clearInterval(timer);
   }, [seconds]);
 
-  const apiError = (requestError) => {
-    const data = requestError.response?.data;
-    if (typeof data?.detail === "string") return data.detail;
-    if (data && typeof data === "object") return Object.values(data).flat().join(" ");
-    return "No pudimos completar la solicitud. Inténtalo de nuevo.";
-  };
-
   const requestCode = async (event) => {
     event.preventDefault();
     setLoading(true); setError(""); setCanRegister(false);
@@ -314,7 +253,7 @@ function RecuperacionPassword({ onBack, onRegister }) {
       setStep("code"); setSeconds(60);
       setMessage("Revisa tu correo. El código tiene una vigencia de 10 minutos.");
     } catch (requestError) {
-      setError(apiError(requestError));
+      setError(requestMessage(requestError, "No se pudo enviar el código. Comprueba el correo introducido."));
       setCanRegister(requestError.response?.status === 404);
     }
     finally { setLoading(false); }
@@ -338,7 +277,7 @@ function RecuperacionPassword({ onBack, onRegister }) {
     try {
       await authService.verifyPasswordReset({ email, code: code.join("") });
       setStep("password"); setMessage("Código correcto. Define tu nueva contraseña.");
-    } catch (requestError) { setError(apiError(requestError)); }
+    } catch (requestError) { setError(requestMessage(requestError, "No se pudo verificar el código.")); }
     finally { setLoading(false); }
   };
 
@@ -348,7 +287,7 @@ function RecuperacionPassword({ onBack, onRegister }) {
     try {
       await authService.confirmPasswordReset({ email, code: code.join(""), new_password: password, new_password_confirm: passwordConfirm });
       setStep("success"); setMessage("Tu contraseña fue actualizada correctamente.");
-    } catch (requestError) { setError(apiError(requestError)); }
+    } catch (requestError) { setError(requestMessage(requestError)); }
     finally { setLoading(false); }
   };
 
@@ -356,7 +295,7 @@ function RecuperacionPassword({ onBack, onRegister }) {
     if (seconds > 0) return;
     setLoading(true); setError("");
     try { await authService.requestPasswordReset(email); setSeconds(60); setMessage("Enviamos un nuevo código a tu correo."); }
-    catch (requestError) { setError(apiError(requestError)); }
+    catch (requestError) { setError(requestMessage(requestError)); }
     finally { setLoading(false); }
   };
 
@@ -401,10 +340,28 @@ function RecuperacionPassword({ onBack, onRegister }) {
         <label className="auth-field"><span>Confirmar contraseña</span><input type="password" required minLength={8} value={passwordConfirm} onChange={(event) => setPasswordConfirm(event.target.value)} placeholder="Repite tu contraseña" /></label>
         <button className="btn btn-primary auth-submit" disabled={loading}>{loading ? "Actualizando…" : "Guardar contraseña"}<span>→</span></button>
       </form>}
-      {message && <p className="recovery-message"><ShieldCheck size={14} /> {message}</p>}
-      {error && <p className="form-error"><LockKeyhole size={14} /> {error}</p>}
+      <FeedbackMessage text={error || message} kind={error ? "error" : step === "password" ? "success" : "info"} />
       {step === "email" && canRegister && <button type="button" className="register-link recovery-register-link" onClick={onRegister}>¿Aún no tienes una cuenta? <strong>Regístrate aquí</strong></button>}
     </div>
+  );
+}
+
+function LoginWelcome({ theme }) {
+  const navigate = useNavigate();
+  useEffect(() => {
+    const timer = window.setTimeout(() => navigate("/dashboard", { replace: true }), 2800);
+    return () => window.clearTimeout(timer);
+  }, [navigate]);
+
+  return (
+    <main className={`login-welcome app-theme-${theme}`} data-reduce-motion={localStorage.getItem("siaac-motion") === "reduce"}>
+      <div className="welcome-emblem" aria-hidden="true"><img src={happyOwl} alt="" /></div>
+      <div role="status">
+        <p className="welcome-success">✓ Inicio de sesión correcto</p>
+        <h1>¡Bienvenido a SIAAC!</h1>
+      </div>
+      <button type="button" className="btn btn-primary" onClick={() => navigate("/dashboard", { replace: true })}>Ir al tablero →</button>
+    </main>
   );
 }
 
@@ -414,9 +371,9 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(true);
   const [focusedField, setFocusedField] = useState("");
-  const [theme, setTheme] = useState(() => localStorage.getItem("siaac-login-theme") || "dark");
+  const { theme, toggleTheme } = useTheme();
   const [showRecovery, setShowRecovery] = useState(false);
-  const [showRegister, setShowRegister] = useState(false);
+  const [showRegister, setShowRegister] = useState(() => new URLSearchParams(window.location.search).get("mode") === "register");
   const [registrationMessage, setRegistrationMessage] = useState("");
   const [emailVerification, setEmailVerification] = useState(() => {
     try {
@@ -427,12 +384,9 @@ export default function LoginPage() {
     }
   });
   const [twoFactorChallenge, setTwoFactorChallenge] = useState(null);
+  const alreadySignedIn = useRef(isAuthenticated);
 
-  useEffect(() => {
-    localStorage.setItem("siaac-login-theme", theme);
-  }, [theme]);
-
-  if (isAuthenticated) return <Navigate to="/dashboard" replace />;
+  if (isAuthenticated) return alreadySignedIn.current ? <Navigate to="/dashboard" replace /> : <LoginWelcome theme={theme} />;
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -446,8 +400,10 @@ export default function LoginPage() {
         <div className="visual-orbit orbit-large" />
         <div className="visual-orbit orbit-small" />
         <div className="auth-visual-header">
-          <LogoSiaac />
-          <button type="button" className="theme-toggle visual-theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Cambiar a tema ${theme === "dark" ? "claro" : "oscuro"}`}>
+          <Link to="/" className="auth-home" aria-label="Volver a la página de inicio" title="Volver al inicio">
+            <LogoSiaac />
+          </Link>
+          <button type="button" className="theme-toggle visual-theme-toggle" onClick={toggleTheme} aria-label={`Cambiar a tema ${theme === "dark" ? "claro" : "oscuro"}`}>
             {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
           </button>
         </div>
@@ -469,13 +425,20 @@ export default function LoginPage() {
         </div>
       </section>
 
+      <FeedbackProvider>
       <section className="auth-panel">
+        <Link to="/" className="auth-return-home">
+          <ArrowLeft size={16} aria-hidden="true" />
+          Volver a la página principal
+        </Link>
         <div className="auth-card">
           <div className="mobile-auth-brand">
-            <LogoSiaac />
+            <Link to="/" className="auth-home" aria-label="Volver a la página de inicio" title="Volver al inicio">
+              <LogoSiaac />
+            </Link>
             <div><strong>SIAAC</strong><small>vigilancia inteligente</small></div>
           </div>
-          <button type="button" className="theme-toggle card-theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Cambiar a tema ${theme === "dark" ? "claro" : "oscuro"}`}>
+                  <button type="button" className="theme-toggle card-theme-toggle" onClick={toggleTheme} aria-label={`Cambiar a tema ${theme === "dark" ? "claro" : "oscuro"}`}>
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           <BuhoVigilante passwordFocused={focusedField === "password"} usernameFocused={focusedField === "username"} />
@@ -520,8 +483,7 @@ export default function LoginPage() {
               <label className="remember-option"><input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} /><span>Recordarme</span></label>
               <button type="button" className="forgot-button" onClick={() => setShowRecovery(true)}>¿Olvidaste tu contraseña?</button>
             </div>
-            {registrationMessage && <p className="recovery-message"><ShieldCheck size={14} /> {registrationMessage}</p>}
-            {error && <p className="form-error"><LockKeyhole size={15} /> {error}</p>}
+            <FeedbackMessage text={error || registrationMessage} kind={error ? "error" : "success"} />
             <button className="btn btn-primary auth-submit" disabled={loading}>
               {loading ? "Validando acceso…" : "Entrar al sistema"}
               {!loading && <span>→</span>}
@@ -535,6 +497,7 @@ export default function LoginPage() {
           </>}
         </div>
       </section>
+      </FeedbackProvider>
     </div>
   );
 }

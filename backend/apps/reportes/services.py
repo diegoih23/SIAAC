@@ -4,7 +4,6 @@ import io
 from datetime import datetime
 
 from django.core.files.base import ContentFile
-from django.db.models import Count
 
 from apps.deteccion.models import DetectionEvent
 from apps.respuestas.models import DisuasionActivation
@@ -23,7 +22,7 @@ def _detection_rows(report: Report) -> list[list]:
         [
             e.detected_at.strftime("%Y-%m-%d %H:%M:%S"),
             e.zone.code,
-            e.object_class,
+            e.get_object_class_display(),
             f"{e.confidence:.2f}",
             e.get_status_display(),
         ]
@@ -53,7 +52,7 @@ def _header_and_rows(report: Report) -> tuple[list[str], list[list]]:
         ).select_related("rule", "event")
         rows = [
             [a.started_at.strftime("%Y-%m-%d %H:%M:%S"), a.rule.name if a.rule else "-",
-             a.status, a.event.object_class if a.event else "-"]
+             a.status, a.event.get_object_class_display() if a.event else "-"]
             for a in qs[:5000]
         ]
         return ["Fecha", "Regla", "Estado", "Evento"], rows

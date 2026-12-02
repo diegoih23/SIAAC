@@ -30,4 +30,4 @@ def test_deteccion_crea_notificacion_in_app_y_correo_para_admin():
     assert event.notifications.filter(user=admin).count() == 1
     assert len(mail.outbox) == 1
     assert mail.outbox[0].to == [admin.email]
-    assert "horse" in mail.outbox[0].subject
+    assert "Caballo" in mail.outbox[0].subject

@@ -1,16 +1,19 @@
+import { Droplet, Eye, Radio, Sprout, Sun, Thermometer } from "lucide-react";
+
 const LABELS = {
-  PIR: { label: "Movimiento", unit: "", icon: "👁️" },
-  TEMP: { label: "Temperatura", unit: "°C", icon: "🌡️" },
-  HUM: { label: "Humedad", unit: "%", icon: "💧" },
-  SOIL: { label: "Suelo", unit: "%", icon: "🌱" },
-  LIGHT: { label: "Luz", unit: "lx", icon: "☀️" },
+  PIR: { label: "Movimiento", unit: "", icon: Eye },
+  TEMP: { label: "Temperatura", unit: "°C", icon: Thermometer },
+  HUM: { label: "Humedad", unit: "%", icon: Droplet },
+  SOIL: { label: "Suelo", unit: "%", icon: Sprout },
+  LIGHT: { label: "Luz", unit: "lx", icon: Sun },
 };
 
 export default function SensorTile({ type, value, unit }) {
-  const meta = LABELS[type] || { label: type, unit, icon: "📡" };
+  const meta = LABELS[type] || { label: type, unit, icon: Radio };
+  const Icon = meta.icon;
   return (
     <div className={`sensor-tile ${type === "PIR" && value > 0 ? "sensor-alert" : ""}`}>
-      <span className="sensor-icon">{meta.icon}</span>
+      <Icon className="sensor-icon" size={18} aria-hidden="true" />
       <div>
         <small>{meta.label}</small>
         <strong>{value ?? "—"}{meta.unit}</strong>

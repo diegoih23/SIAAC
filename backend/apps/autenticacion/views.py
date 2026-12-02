@@ -7,7 +7,6 @@ import unicodedata
 from datetime import timedelta
 
 from django.conf import settings
-from django.contrib.auth import get_user_model
 from django.contrib.auth.hashers import make_password
 from django.db.models import Q
 from django.utils import timezone
@@ -94,6 +93,11 @@ class GoogleLoginView(APIView):
             )
             user.set_unusable_password()
             user.save()
+        elif not user.is_active:
+            return Response(
+                {"detail": "Tu cuenta está desactivada. Contacta a un administrador para reactivarla."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
         elif not user.is_email_verified:
             user.is_email_verified = True
             user.save(update_fields=["is_email_verified"])
@@ -351,7 +355,9 @@ class UserViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=["post"])
     def toggle_active(self, request, pk=None):
         user = self.get_object()
-        user.is_active = not user.is_active
+        serializer = self.get_serializer(user, data={"is_active": not user.is_active}, partial=True)
+        serializer.is_valid(raise_exception=True)
+        user.is_active = serializer.validated_data["is_active"]
         user.save(update_fields=["is_active"])
         return Response(UserSerializer(user).data)
 

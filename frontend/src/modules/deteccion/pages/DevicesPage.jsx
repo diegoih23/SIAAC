@@ -6,10 +6,14 @@ import StatusBadge from "../../../components/ui/StatusBadge";
 import { useApi } from "../../../hooks/useApi";
 import { endpoints } from "../../../api/endpoints";
 import detectionService from "../services/detectionService";
+import { useFeedback } from "../../../components/ui/Feedback";
+import { useAuthStore } from "../../../store/authStore";
 
 const EMPTY = { name: "", device_type: "ESP32", serial_number: "", zone: "" };
 
 export default function DevicesPage() {
+  const { run } = useFeedback();
+  const canManage = useAuthStore((state) => state.user?.role === "ADMIN");
   const { items, reload, loading } = useApi(endpoints.detection.devices);
   const { items: zones } = useApi(endpoints.crops.zones);
   const [form, setForm] = useState(EMPTY);
@@ -17,7 +21,7 @@ export default function DevicesPage() {
 
   const submit = async (event) => {
     event.preventDefault();
-    await detectionService.createDevice({ ...form, zone: form.zone || null });
+    if (!await run(() => detectionService.createDevice({ ...form, zone: form.zone || null }), "Dispositivo registrado.")) return;
     setForm(EMPTY);
     setShowForm(false);
     reload();
@@ -32,7 +36,7 @@ export default function DevicesPage() {
         </div>
         <div className="page-actions">
           <button className="btn btn-ghost" onClick={reload}><RefreshCw size={16} /> Actualizar</button>
-          <button className="btn btn-primary" onClick={() => setShowForm((v) => !v)}><Plus size={16} /> Registrar</button>
+          {canManage && <button className="btn btn-primary" onClick={() => setShowForm((v) => !v)}><Plus size={16} /> Registrar</button>}
         </div>
       </header>
 
@@ -73,11 +77,11 @@ export default function DevicesPage() {
               <div><dt>IP</dt><dd>{device.ip_address || "—"}</dd></div>
               <div><dt>Última señal</dt><dd>{device.last_seen ? new Date(device.last_seen).toLocaleString("es-CO") : "—"}</dd></div>
             </dl>
-            <footer>
-              <button className="btn btn-ghost" onClick={() => detectionService.heartbeat(device.id, {}).then(reload)}>
+            {canManage && <footer>
+              <button className="btn btn-ghost" onClick={async () => { if (await run(() => detectionService.heartbeat(device.id, {}), "Se actualizó la última señal registrada.")) reload(); }}>
                 <Wifi size={14} /> Probar conexión
               </button>
-            </footer>
+            </footer>}
           </article>
         ))}
       </div>

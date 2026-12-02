@@ -64,11 +64,12 @@ def notify_detection(event) -> list[Notification]:
     )
     notifications = []
     for user in recipients:
+        object_label = event.get_object_class_display()
         notification = send_notification(
             user,
-            title=f"Detección: {event.object_class}",
+            title=f"Detección: {object_label}",
             message=(
-                f"Se detectó {event.object_class} en la zona {event.zone.name} "
+                f"Se detectó {object_label.lower()} en la zona {event.zone.name} "
                 f"con {event.confidence:.0%} de confianza."
             ),
             category=Notification.Category.DETECTION,

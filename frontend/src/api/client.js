@@ -26,11 +26,12 @@ export const clearStoredTokens = () => {
   });
 };
 
+// Captura el token al enviar la petición, antes de que logout limpie el almacenamiento.
 api.interceptors.request.use((config) => {
   const access = getStoredToken("siaac_access");
   if (access) config.headers.Authorization = `Bearer ${access}`;
   return config;
-});
+}, undefined, { synchronous: true });
 
 api.interceptors.response.use(
   (response) => response,
@@ -53,7 +54,7 @@ api.interceptors.response.use(
         refreshing = null;
         original.headers.Authorization = `Bearer ${access}`;
         return api(original);
-      } catch (refreshError) {
+      } catch {
         refreshing = null;
         clearStoredTokens();
         window.location.href = "/login";

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" fill="none">
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M9 11h4m-2-2v4" stroke="#9dc2a8" opacity=".45"/>
+    </pattern>
+    <pattern id="rows" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <path d="M0 0v16m5-16v16" stroke="#d2eeb2" stroke-width="2"/>
+    </pattern>
+    <g id="tree">
+      <path d="M0 0v-14" stroke="#f2eac6" stroke-width="2"/>
+      <path d="M0-31c-11 8-13 18-5 22 3 2 8 2 11-1 6-6 2-14-6-21Z" fill="#a5cda0" stroke="#204b40"/>
+      <path d="M0-11v-14" stroke="#4c7c61"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h520v240H0z"/>
+  <g stroke-linejoin="round">
+    <path d="m53 142 213-101 204 73-217 111Z" stroke="#accdb3" stroke-dasharray="3 6"/>
+    <path d="m76 122 183-86 191 68v18l-197 94-177-73Z" fill="#274e43" stroke="#91b79c"/>
+    <path d="m76 122 183-86 191 68-197 94Z" fill="#6f996c" stroke="#d1e8b7"/>
+    <path d="m89 122 74-35 86 32-74 37Z" fill="#497a59"/>
+    <path d="m89 122 74-35 86 32-74 37Z" fill="url(#rows)"/>
+    <path d="m176 81 83-39 75 27-82 40Z" fill="#a9c986"/>
+    <path d="m189 157 77-37 78 29-91 43Z" fill="url(#rows)"/>
+    <path d="m275 113 75-37 84 29-77 36Z" fill="#416d53"/>
+    <path d="m77 132 176 74 197-94m-197 86v18" stroke="#81a788"/>
+    <use href="#tree" x="210" y="80"/><use href="#tree" x="235" y="88"/>
+    <use href="#tree" x="235" y="68"/><use href="#tree" x="260" y="77"/>
+    <use href="#tree" x="260" y="58"/><use href="#tree" x="285" y="67"/>
+    <path d="M357 104V50l27-17h54" stroke="#ddedbd" stroke-dasharray="3 4"/>
+    <circle cx="357" cy="104" r="4" fill="#e3f4c8"/>
+    <ellipse cx="357" cy="104" rx="17" ry="8" stroke="#c3e6ab"/>
+    <path d="M115 117V69L90 53H59" stroke="#ddedbd" stroke-dasharray="3 4"/>
+    <circle cx="115" cy="117" r="3" fill="#e3f4c8"/>
+  </g>
+</svg>

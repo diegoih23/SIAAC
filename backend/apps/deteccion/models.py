@@ -3,6 +3,14 @@ from django.conf import settings
 from django.db import models
 
 from apps.nucleo.models import TimeStampedModel
+
+OBJECT_CLASS_LABELS = {
+    "bird": "Ave",
+    "cow": "Vaca",
+    "sheep": "Oveja",
+    "dog": "Perro",
+    "horse": "Caballo",
+}
 from apps.nucleo.utils import generate_device_token
 
 
@@ -111,4 +119,7 @@ class DetectionEvent(TimeStampedModel):
         ]
 
     def __str__(self) -> str:
-        return f"{self.object_class} ({self.confidence:.0%}) - {self.zone.code}"
+        return f"{self.get_object_class_display()} ({self.confidence:.0%}) - {self.zone.code}"
+
+    def get_object_class_display(self) -> str:
+        return OBJECT_CLASS_LABELS.get(self.object_class, "No identificado")

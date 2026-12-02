@@ -6,6 +6,7 @@ import StatusBadge from "../../../components/ui/StatusBadge";
 import { useApi } from "../../../hooks/useApi";
 import { endpoints } from "../../../api/endpoints";
 import reportsService from "../services/reportsService";
+import { useFeedback } from "../../../components/ui/Feedback";
 
 const today = new Date().toISOString().slice(0, 10);
 const EMPTY = {
@@ -18,6 +19,7 @@ const EMPTY = {
 };
 
 export default function ReportsPage() {
+  const { run, notify } = useFeedback();
   const { items, reload, loading } = useApi(endpoints.reports.reports);
   const { items: zones } = useApi(endpoints.crops.zones);
   const [form, setForm] = useState(EMPTY);
@@ -25,12 +27,15 @@ export default function ReportsPage() {
 
   const submit = async (event) => {
     event.preventDefault();
-    await reportsService.create({
+    const response = await run(() => reportsService.create({
       ...form,
       period_start: new Date(form.period_start).toISOString(),
       period_end: new Date(form.period_end).toISOString(),
       zone: form.zone || null,
-    });
+    }));
+    if (!response) return;
+    if (response.data.status === "FAILED") notify("No se pudo generar el archivo. Revisa el periodo del reporte.", "error");
+    else notify(`Reporte «${form.title}» registrado en el historial.`);
     setForm(EMPTY);
     setShowForm(false);
     reload();
@@ -45,12 +50,12 @@ export default function ReportsPage() {
         </div>
         <div className="page-actions">
           <button className="btn btn-ghost" onClick={reload}><RefreshCw size={16} /> Actualizar</button>
-          <button className="btn btn-primary" onClick={() => setShowForm((v) => !v)}><Plus size={16} /> Nuevo reporte</button>
+          <button className="btn btn-primary" aria-expanded={showForm} onClick={() => setShowForm((v) => !v)}><Plus size={16} /> {showForm ? "Cerrar formulario" : "Nuevo reporte"}</button>
         </div>
       </header>
 
       {showForm && (
-        <Card title="Generar reporte">
+        <Card title="Preparar un reporte" subtitle="Elige qué resumir, para qué zona y en qué periodo. Usa PDF para compartir o CSV para analizar los datos.">
           <form className="form-grid form-inline" onSubmit={submit}>
             <label>Título<input required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></label>
             <label>Tipo
@@ -73,8 +78,8 @@ export default function ReportsPage() {
                 {zones.map((zone) => <option key={zone.id} value={zone.id}>{zone.code} - {zone.name}</option>)}
               </select>
             </label>
-            <label>Desde<input type="datetime-local" value={form.period_start} onChange={(e) => setForm({ ...form, period_start: e.target.value })} /></label>
-            <label>Hasta<input type="datetime-local" value={form.period_end} onChange={(e) => setForm({ ...form, period_end: e.target.value })} /></label>
+            <label>Desde<input required type="datetime-local" value={form.period_start} onChange={(e) => setForm({ ...form, period_start: e.target.value })} /></label>
+            <label>Hasta<input required min={form.period_start} type="datetime-local" value={form.period_end} onChange={(e) => setForm({ ...form, period_end: e.target.value })} /></label>
             <button className="btn btn-primary">Generar</button>
           </form>
         </Card>
@@ -84,27 +89,20 @@ export default function ReportsPage() {
         {items.length === 0 && !loading ? (
           <EmptyState title="Sin reportes generados" description="Crea un reporte para descargar la información del periodo." />
         ) : (
-          <table className="data-table">
-            <thead><tr><th>Título</th><th>Tipo</th><th>Periodo</th><th>Formato</th><th>Estado</th><th></th></tr></thead>
-            <tbody>
+          <div className="report-library">
               {items.map((report) => (
-                <tr key={report.id}>
-                  <td><strong>{report.title}</strong><small>{report.zone ? report.zone : "Todas las zonas"}</small></td>
-                  <td>{report.report_type_display}</td>
-                  <td>{new Date(report.period_start).toLocaleDateString("es-CO")} – {new Date(report.period_end).toLocaleDateString("es-CO")}</td>
-                  <td>{report.format}</td>
-                  <td><StatusBadge status={report.status} label={report.status_display} /></td>
-                  <td>
+                <article className="report-file" key={report.id}>
+                  <header><span className="file-format"><FileText size={17} /> {report.format}</span><StatusBadge status={report.status} label={report.status_display} /></header>
+                  <h3>{report.title}</h3><p>{report.report_type_display} · {report.zone ? `Zona ${report.zone}` : "Todas las zonas"}</p>
+                  <small>{new Date(report.period_start).toLocaleDateString("es-CO")} – {new Date(report.period_end).toLocaleDateString("es-CO")}</small>
                     {report.file_url ? (
-                      <a className="icon-button" href={report.file_url} target="_blank" rel="noreferrer" title="Descargar"><Download size={18} /></a>
+                      <a className="btn btn-secondary" href={report.file_url} target="_blank" rel="noreferrer" title="Descargar"><Download size={18} /> Descargar {report.format}</a>
                     ) : (
-                      <FileText size={18} className="muted" />
+                      <small>Archivo no disponible</small>
                     )}
-                  </td>
-                </tr>
+                </article>
               ))}
-            </tbody>
-          </table>
+          </div>
         )}
       </Card>
     </div>

@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Edit2, Plus, RefreshCw, Trash2, X } from "lucide-react";
+import { Edit2, Leaf, Plus, RefreshCw, Trash2, X } from "lucide-react";
 import { useAuthStore } from "../../../store/authStore";
 import Card from "../../../components/ui/Card";
 import EmptyState from "../../../components/ui/EmptyState";
-import StatusBadge from "../../../components/ui/StatusBadge";
+import { useFeedback } from "../../../components/ui/Feedback";
+import { requestMessage } from "../../../utils/requestMessage";
 import { useApi } from "../../../hooks/useApi";
 import { endpoints } from "../../../api/endpoints";
 import cropsService from "../services/cropsService";
@@ -14,31 +15,34 @@ const EMPTY = {
 };
 
 export default function CropsPage() {
+  const { confirm, notify } = useFeedback();
   const user = useAuthStore((state) => state.user);
   const canManage = user?.role === "ADMIN";
-  const { items, loading, error, reload } = useApi(endpoints.crops.crops);
+  const { items, loading, reload } = useApi(endpoints.crops.crops);
   const { items: users } = useApi(endpoints.auth.users, { enabled: canManage });
   const [form, setForm] = useState(EMPTY);
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [actionError, setActionError] = useState("");
 
   const submit = async (event) => {
     event.preventDefault();
     setSaving(true);
-    setActionError("");
     try {
-      if (editing) await cropsService.updateCrop(editing.id, form);
-      else await cropsService.createCrop(form);
+      const payload = {
+        ...form,
+        planting_date: form.planting_date || null,
+        harvest_date: form.harvest_date || null,
+      };
+      if (editing) await cropsService.updateCrop(editing.id, payload);
+      else await cropsService.createCrop(payload);
+      notify(`Cultivo «${form.name}» guardado.`);
       setForm(EMPTY);
       setEditing(null);
       setShowForm(false);
       reload();
     } catch (requestError) {
-      const data = requestError.response?.data;
-      setActionError(data?.detail || (data && typeof data === "object"
-        ? Object.values(data).flat().join(" ") : "No se pudo guardar el cultivo."));
+      notify(requestMessage(requestError, "No se pudo guardar el cultivo."), "error");
     } finally {
       setSaving(false);
     }
@@ -56,7 +60,6 @@ export default function CropsPage() {
       status: crop.status || "GROWING",
       assigned_users: crop.assigned_users || [],
     });
-    setActionError("");
     setShowForm(true);
   };
 
@@ -64,20 +67,19 @@ export default function CropsPage() {
     const warning = crop.zones_count
       ? `Este cultivo tiene ${crop.zones_count} zona(s) asociada(s). Al eliminarlo también se desvincularán. ¿Continuar?`
       : `¿Eliminar el cultivo "${crop.name}"?`;
-    if (!window.confirm(warning)) return;
-    setActionError("");
+    if (!await confirm(warning)) return;
     try {
       await cropsService.deleteCrop(crop.id);
+      notify(`Cultivo «${crop.name}» eliminado.`);
       reload();
     } catch (requestError) {
-      setActionError(requestError.response?.data?.detail || "No se pudo eliminar el cultivo.");
+      notify(requestMessage(requestError, "No se pudo eliminar el cultivo."), "error");
     }
   };
 
   const closeForm = () => {
     setForm(EMPTY);
     setEditing(null);
-    setActionError("");
     setShowForm(false);
   };
 
@@ -129,35 +131,28 @@ export default function CropsPage() {
               <small className="muted">Mantén Ctrl/Cmd para seleccionar varios usuarios.</small>
             </label>}
             <label className="form-field-wide">Descripción<textarea rows="3" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></label>
-            {actionError && <p className="form-error form-field-wide">{actionError}</p>}
             <button className="btn btn-primary" disabled={saving}>{saving ? "Guardando…" : editing ? "Guardar cambios" : "Guardar"}</button>
           </form>
         </Card>
       )}
 
       <Card title="Listado de cultivos" subtitle={loading ? "Cargando…" : `${items.length} registros`}>
-        {(error || (actionError && !showForm)) && <p className="form-error">{error || actionError}</p>}
         {items.length === 0 && !loading ? (
           <EmptyState title="Aún no hay cultivos" description="Crea el primer cultivo para asociar zonas de monitoreo." />
         ) : (
-          <table className="data-table">
-            <thead><tr><th>Nombre</th><th>Variedad</th><th>Estado</th><th>Zonas</th><th>Creado</th>{canManage && <th>Acciones</th>}</tr></thead>
-            <tbody>
+          <div className="crop-gallery">
               {items.map((crop) => (
-                <tr key={crop.id}>
-                  <td><strong>{crop.name}</strong><small>{crop.scientific_name}</small></td>
-                  <td>{crop.variety || "—"}</td>
-                  <td><StatusBadge status={crop.status} label={crop.status} /></td>
-                  <td>{crop.zones_count}</td>
-                  <td>{new Date(crop.created_at).toLocaleDateString("es-CO")}</td>
-                  {canManage && <td className="table-actions">
+                <article key={crop.id} className={`crop-sheet stage-${crop.status}`}>
+                  <header><Leaf size={22} /><span>{{ PLANNED: "Planificado", GROWING: "En crecimiento", HARVEST: "En cosecha", HARVESTED: "Cosechado" }[crop.status] || crop.status}</span></header>
+                  <h3>{crop.name}</h3><p className="muted">{crop.scientific_name || "Sin nombre científico"}</p>
+                  <dl><dt>Variedad</dt><dd>{crop.variety || "Sin especificar"}</dd><dt>Zonas</dt><dd>{crop.zones_count}</dd><dt>Registro</dt><dd>{new Date(crop.created_at).toLocaleDateString("es-CO")}</dd></dl>
+                  {canManage && <div className="table-actions">
                     <button className="btn btn-ghost" title="Editar cultivo" onClick={() => editCrop(crop)}><Edit2 size={15} /></button>
                     <button className="btn btn-ghost" title="Eliminar cultivo" onClick={() => deleteCrop(crop)}><Trash2 size={15} /></button>
-                  </td>}
-                </tr>
+                  </div>}
+                </article>
               ))}
-            </tbody>
-          </table>
+          </div>
         )}
       </Card>
     </div>

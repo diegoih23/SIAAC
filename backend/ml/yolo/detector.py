@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import logging
-from pathlib import Path
 
 import cv2
 import numpy as np
@@ -15,6 +14,14 @@ SUPPORTED_SPECIES = {
     "sheep": "sheep", "oveja": "sheep",
     "dog": "dog", "perro": "dog",
     "horse": "horse", "caballo": "horse",
+}
+
+SPECIES_LABELS = {
+    "bird": "Ave",
+    "cow": "Vaca",
+    "sheep": "Oveja",
+    "dog": "Perro",
+    "horse": "Caballo",
 }
 
 
@@ -41,10 +48,6 @@ class YoloDetector:
             logger.info("Cargando modelo YOLO: %s en %s", self.weights, self.device)
             self._model = YOLO(self.weights)
         return self._model
-
-    def is_available(self) -> bool:
-        """Indica si los pesos configurados existen sin cargar el modelo."""
-        return Path(self.weights).exists() or Path(self.weights).name == self.weights
 
     def predict(self, source, conf: float | None = None, classes: list[int] | None = None) -> list[dict]:
         """Ejecuta inferencia sobre una ruta, frame numpy o PIL.Image."""
@@ -79,7 +82,7 @@ class YoloDetector:
         output = frame.copy()
         for det in detections:
             x1, y1, x2, y2 = map(int, det["bbox"])
-            label = f"{det['object_class']} {det['confidence']:.0%}"
+            label = f"{SPECIES_LABELS.get(det['object_class'], 'No identificado')} {det['confidence']:.0%}"
             cv2.rectangle(output, (x1, y1), (x2, y2), (0, 200, 0), 2)
             cv2.putText(
                 output, label, (x1, max(y1 - 8, 12)),

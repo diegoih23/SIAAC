@@ -7,15 +7,20 @@ import { useApi } from "../../../hooks/useApi";
 import { useWebSocket } from "../../../hooks/useWebSocket";
 import { endpoints } from "../../../api/endpoints";
 import notificationsService from "../services/notificationsService";
+import { useFeedback } from "../../../components/ui/Feedback";
 
 export default function NotificationsPage() {
+  const { run } = useFeedback();
   const { items, reload, loading } = useApi(endpoints.notifications.list);
 
   const onMessage = useCallback(() => reload(), [reload]);
   useWebSocket("/ws/notifications/", { onMessage });
 
-  const markAll = async () => {
-    await notificationsService.markAllRead();
+  const markRead = async (id) => {
+    const response = await run(() => id ? notificationsService.markRead(id) : notificationsService.markAllRead(),
+      id ? "Notificación marcada como leída." : "Todas las notificaciones están marcadas como leídas.");
+    if (!response) return;
+    window.dispatchEvent(new Event("siaac-notifications-read"));
     reload();
   };
 
@@ -28,7 +33,7 @@ export default function NotificationsPage() {
         </div>
         <div className="page-actions">
           <button className="btn btn-ghost" onClick={reload}><RefreshCw size={16} /> Actualizar</button>
-          <button className="btn btn-primary" onClick={markAll}><CheckCheck size={16} /> Marcar todas como leídas</button>
+          <button className="btn btn-primary" onClick={() => markRead()}><CheckCheck size={16} /> Marcar todas como leídas</button>
         </div>
       </header>
 
@@ -49,7 +54,7 @@ export default function NotificationsPage() {
                   <small>{new Date(notification.created_at).toLocaleString("es-CO")} · {notification.category_display}</small>
                 </div>
                 {!notification.is_read && (
-                  <button className="btn btn-ghost" onClick={() => notificationsService.markRead(notification.id).then(reload)}>
+                  <button className="btn btn-ghost" onClick={() => markRead(notification.id)}>
                     Marcar leída
                   </button>
                 )}

@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import api, { clearStoredTokens, getStoredToken, storeToken } from "../api/client";
 import { endpoints } from "../api/endpoints";
+import { requestMessage } from "../utils/requestMessage";
 
 export const SESSION_INACTIVITY_MS = 30 * 60 * 1000;
 
@@ -29,7 +30,7 @@ export const useAuthStore = create(
         } catch (error) {
           set({
             loading: false,
-            error: error.response?.data?.detail || "Credenciales inválidas.",
+            error: requestMessage(error, "Usuario o contraseña incorrectos."),
           });
           return { success: false };
         }
@@ -43,7 +44,7 @@ export const useAuthStore = create(
           set({ user: data.user, isAuthenticated: true, loading: false, rememberMe: remember });
           return { success: true };
         } catch (error) {
-          set({ loading: false, error: error.response?.data?.detail || "No se pudo iniciar sesión con Google." });
+          set({ loading: false, error: requestMessage(error, "No se pudo iniciar sesión con Google.") });
           return { success: false };
         }
       },
@@ -59,8 +60,9 @@ export const useAuthStore = create(
           set({ user: data.user, isAuthenticated: true, loading: false });
           return { success: true };
         } catch (error) {
-          set({ loading: false, error: error.response?.data?.detail || "Código no válido." });
-          return { success: false, error: error.response?.data?.detail };
+          const message = requestMessage(error, "Código no válido.");
+          set({ loading: false, error: message });
+          return { success: false, error: message };
         }
       },
 

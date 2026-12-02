@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
+import { useFeedback } from "../../../components/ui/Feedback";
 import "leaflet/dist/leaflet.css";
 
 const DEFAULT_CENTER = [-3.99313, -79.20422]; // Loja, Ecuador
@@ -27,16 +28,18 @@ function MapPosition({ position }) {
 }
 
 export default function LocationPicker({ latitude, longitude, onChange }) {
+  const { notify } = useFeedback();
   const position = latitude !== "" && longitude !== ""
     ? [Number(latitude), Number(longitude)]
     : null;
   const center = position || DEFAULT_CENTER;
 
   const useCurrentLocation = () => {
-    if (!navigator.geolocation) return;
+    if (!navigator.geolocation) { notify("Ubicación no disponible. Elige un punto en el mapa.", "warning"); return; }
     navigator.geolocation.getCurrentPosition(({ coords }) => {
       onChange(coords.latitude.toFixed(6), coords.longitude.toFixed(6));
-    });
+      notify("Ubicación seleccionada. Guarda la zona para conservarla.");
+    }, () => notify("No se pudo obtener tu ubicación. Puedes elegir el punto en el mapa.", "warning"));
   };
 
   return (

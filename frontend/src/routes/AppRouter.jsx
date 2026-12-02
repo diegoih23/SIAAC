@@ -15,6 +15,7 @@ import DetectionPage from "../modules/deteccion/pages/DetectionPage";
 import DevicesPage from "../modules/deteccion/pages/DevicesPage";
 import DisuasionPage from "../modules/respuestas/pages/DisuasionPage";
 import NotificationsPage from "../modules/notificaciones/pages/NotificationsPage";
+import LandingPage from "../modules/landing/pages/LandingPage";
 
 function ProtectedRoute({ children }) {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -65,6 +66,7 @@ function SessionRoutes() {
     <>
       <SessionGuard />
       <Routes>
+      <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route
         element={
@@ -73,7 +75,6 @@ function SessionRoutes() {
           </ProtectedRoute>
         }
       >
-        <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/crops" element={<CropsPage />} />
         <Route path="/zones" element={<ZonesPage />} />

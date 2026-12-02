@@ -5,33 +5,38 @@ import EmptyState from "../../../components/ui/EmptyState";
 import { useApi } from "../../../hooks/useApi";
 import { endpoints } from "../../../api/endpoints";
 import authService from "../services/authService";
+import { useAuthStore } from "../../../store/authStore";
+import { useFeedback } from "../../../components/ui/Feedback";
+import { requestMessage } from "../../../utils/requestMessage";
 
 export default function UsersPage() {
-  const { items, loading, error, reload } = useApi(endpoints.auth.users);
-  const [actionError, setActionError] = useState("");
+  const { items, loading, reload } = useApi(endpoints.auth.users);
   const [saving, setSaving] = useState(null);
+  const currentId = useAuthStore((state) => state.user?.id);
+  const { confirm, notify } = useFeedback();
 
   const updateRole = async (user, role) => {
     setSaving(user.id);
-    setActionError("");
     try {
       await authService.updateUser(user.id, { role });
-      reload();
+      notify(`Rol de @${user.username} actualizado.`);
+      await reload();
     } catch (requestError) {
-      setActionError(requestError.response?.data?.detail || "No se pudo actualizar el rol.");
+      notify(requestMessage(requestError, "No se pudo actualizar el rol."), "error");
     } finally {
       setSaving(null);
     }
   };
 
   const toggleActive = async (user) => {
+    if (user.is_active && !await confirm(`¿Desactivar a @${user.username}? No podrá iniciar sesión hasta que se reactive su cuenta.`)) return;
     setSaving(user.id);
-    setActionError("");
     try {
-      await authService.toggleUserActive(user.id);
-      reload();
+      await authService.updateUser(user.id, { is_active: !user.is_active });
+      notify(`Cuenta de @${user.username} ${user.is_active ? "desactivada" : "activada"}.`);
+      await reload();
     } catch (requestError) {
-      setActionError(requestError.response?.data?.detail || "No se pudo actualizar el usuario.");
+      notify(requestMessage(requestError, "No se pudo actualizar el usuario."), "error");
     } finally {
       setSaving(null);
     }
@@ -47,8 +52,6 @@ export default function UsersPage() {
         <button className="btn btn-ghost" onClick={reload}><RefreshCw size={16} /> Actualizar</button>
       </header>
 
-      {error && <p className="form-error">{error}</p>}
-      {actionError && <p className="form-error">{actionError}</p>}
       <Card title="Usuarios" subtitle={loading ? "Cargando…" : `${items.length} usuarios`}>
         {items.length === 0 && !loading ? (
           <EmptyState title="Sin usuarios" description="No existen usuarios para administrar." />
@@ -58,12 +61,12 @@ export default function UsersPage() {
               <article className="user-management-row" key={user.id}>
                 <div className="user-management-avatar"><ShieldCheck size={18} /></div>
                 <div className="user-management-info">
-                  <strong>{user.full_name || user.username}</strong>
+                  <strong>{user.full_name || user.username}{user.id === currentId && " · Tu cuenta"}</strong>
                   <span>{user.email} · @{user.username}</span>
                 </div>
                 <select
                   value={user.role}
-                  disabled={saving === user.id}
+                  disabled={saving !== null || user.id === currentId}
                   onChange={(event) => updateRole(user, event.target.value)}
                   aria-label={`Rol de ${user.username}`}
                 >
@@ -76,11 +79,14 @@ export default function UsersPage() {
                 </span>
                 <button
                   className="btn btn-ghost"
-                  disabled={saving === user.id}
+                  type="button"
+                  disabled={saving !== null || user.id === currentId}
                   onClick={() => toggleActive(user)}
-                  title={user.is_active ? "Desactivar usuario" : "Activar usuario"}
+                  aria-label={`${user.is_active ? "Desactivar" : "Activar"} a ${user.username}`}
+                  title={user.id === currentId ? "Tu cuenta no se puede desactivar desde aquí" : undefined}
                 >
                   {user.is_active ? <UserX size={16} /> : <UserCheck size={16} />}
+                  {user.is_active ? "Desactivar" : "Activar"}
                 </button>
               </article>
             ))}

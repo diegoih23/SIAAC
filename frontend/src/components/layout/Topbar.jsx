@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Bell, LogOut, UserCircle } from "lucide-react";
+import { Bell, LogOut, Moon, Sprout, Sun, UserCircle } from "lucide-react";
 import api from "../../api/client";
 import { endpoints } from "../../api/endpoints";
 import { useAuthStore } from "../../store/authStore";
 import notificationsService from "../../modules/notificaciones/services/notificationsService";
+import { useTheme } from "../../hooks/useTheme";
+import { useFeedback } from "../ui/Feedback";
 
 export default function Topbar() {
+  const { run } = useFeedback();
   const { user, logout } = useAuthStore();
+  const { theme, toggleTheme } = useTheme();
   const [unread, setUnread] = useState(0);
   const [notifications, setNotifications] = useState([]);
   const [open, setOpen] = useState(false);
@@ -19,9 +23,9 @@ export default function Topbar() {
       .then(({ data }) => {
         const items = Array.isArray(data) ? data : data.results || [];
         setNotifications(items.slice(0, 5));
-        setUnread(items.filter((item) => !item.is_read).length);
       })
       .catch(() => setUnread(0));
+    notificationsService.unreadCount().then(({ data }) => setUnread(data.unread)).catch(() => {});
   };
 
   useEffect(() => {
@@ -30,28 +34,41 @@ export default function Topbar() {
       if (!dropdownRef.current?.contains(event.target)) setOpen(false);
     };
     document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
+    window.addEventListener("siaac-notifications-read", loadNotifications);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      window.removeEventListener("siaac-notifications-read", loadNotifications);
+    };
   }, []);
 
   const markRead = async (notification) => {
     if (!notification.is_read) {
-      await notificationsService.markRead(notification.id);
-      loadNotifications();
+      if (await run(() => notificationsService.markRead(notification.id), "Notificación marcada como leída.")) loadNotifications();
     }
   };
 
   return (
     <header className="topbar">
-      <div>
-        <h2 className="topbar-title">Panel de control</h2>
+      <Link to="/dashboard" className="field-brand">
+        <span className="field-mark"><Sprout size={26} /></span>
+        <span><strong>SIAAC</strong><small>Agricultura inteligente</small></span>
+      </Link>
         <p className="topbar-subtitle">
           {new Date().toLocaleDateString("es-CO", {
             weekday: "long", day: "numeric", month: "long", year: "numeric",
           })}
         </p>
-      </div>
 
       <div className="topbar-actions">
+        <button
+          type="button"
+          className="icon-button theme-app-toggle"
+          onClick={toggleTheme}
+          aria-label={`Cambiar a tema ${theme === "dark" ? "claro" : "oscuro"}`}
+          title={`Tema ${theme === "dark" ? "claro" : "oscuro"}`}
+        >
+          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
         <div className="notification-dropdown" ref={dropdownRef}>
           <button type="button" className="icon-button" aria-label="Notificaciones" aria-expanded={open} onClick={() => { setOpen((value) => !value); if (!open) loadNotifications(); }}>
             <Bell size={20} />
@@ -86,7 +103,7 @@ export default function Topbar() {
             </div>
           )}
         </div>
-        <Link to="/profile" className="user-chip">
+        <Link to="/profile" className="user-chip" aria-label="Mi perfil">
           <UserCircle size={22} />
           <span>
             <strong>{user?.full_name || user?.username || "Usuario"}</strong>

@@ -5,9 +5,14 @@ import EmptyState from "../../../components/ui/EmptyState";
 import StatusBadge from "../../../components/ui/StatusBadge";
 import { useApi } from "../../../hooks/useApi";
 import { endpoints } from "../../../api/endpoints";
+import { detectionLabel } from "../../../utils/detectionLabels";
 import detectionService from "../services/detectionService";
+import { useFeedback } from "../../../components/ui/Feedback";
+import { useAuthStore } from "../../../store/authStore";
 
 export default function DetectionPage() {
+  const { run } = useFeedback();
+  const canReview = useAuthStore((state) => ["ADMIN", "OPERATOR"].includes(state.user?.role));
   const [filters, setFilters] = useState({ status: "", object_class: "" });
   const [selectedImage, setSelectedImage] = useState(null);
   const { items, reload, loading } = useApi(endpoints.detection.events, { params: filters });
@@ -21,8 +26,7 @@ export default function DetectionPage() {
   }, []);
 
   const review = async (id, status) => {
-    await detectionService.reviewEvent(id, { status });
-    reload();
+    if (await run(() => detectionService.reviewEvent(id, { status }), "Revisión de la detección guardada.")) reload();
   };
 
   return (
@@ -46,7 +50,7 @@ export default function DetectionPage() {
           </select>
         </label>
         <label>Clase
-          <input placeholder="person, dog…" value={filters.object_class} onChange={(e) => setFilters({ ...filters, object_class: e.target.value })} />
+          <input placeholder="ave, vaca, oveja, perro…" value={filters.object_class} onChange={(e) => setFilters({ ...filters, object_class: e.target.value })} />
         </label>
       </div>
 
@@ -71,12 +75,12 @@ export default function DetectionPage() {
                   {event.image_url ? <><img src={event.image_url} alt={event.object_class} /><span><Maximize2 size={15} /></span></> : <ShieldAlert size={26} />}
                 </div>
                 <div className="event-info">
-                  <strong>{event.object_class} <span className="confidence">{Math.round(event.confidence * 100)}%</span></strong>
+                  <strong>{event.object_class_display || detectionLabel(event.object_class)} <span className="confidence">{Math.round(event.confidence * 100)}%</span></strong>
                   <p>{event.zone_name} · {event.device_name || "Dispositivo no asignado"}</p>
                   <small>{new Date(event.detected_at).toLocaleString("es-CO")}</small>
                 </div>
                 <StatusBadge status={event.status} label={event.status} />
-                {event.status === "NEW" && (
+                {canReview && event.status === "NEW" && (
                   <div className="event-actions">
                     <button className="icon-button success" title="Verificar" onClick={() => review(event.id, "VERIFIED")}><CheckCircle2 size={18} /></button>
                     <button className="icon-button danger" title="Falso positivo" onClick={() => review(event.id, "FALSE_POSITIVE")}><XCircle size={18} /></button>
@@ -95,7 +99,7 @@ export default function DetectionPage() {
             </button>
             <img src={selectedImage.image_url} alt={`Detección de ${selectedImage.object_class}`} />
             <div className="image-lightbox-caption">
-              <strong>{selectedImage.object_class} · {Math.round(selectedImage.confidence * 100)}%</strong>
+              <strong>{selectedImage.object_class_display || detectionLabel(selectedImage.object_class)} · {Math.round(selectedImage.confidence * 100)}%</strong>
               <span>{selectedImage.zone_name} · {new Date(selectedImage.detected_at).toLocaleString("es-CO")}</span>
             </div>
           </div>

@@ -29,6 +29,15 @@ class UserSerializer(serializers.ModelSerializer):
     def get_full_name(self, obj) -> str:
         return obj.get_full_name() or obj.username
 
+    def validate(self, attrs):
+        request = self.context.get("request")
+        if request and self.instance and self.instance.pk == request.user.pk:
+            if attrs.get("is_active") is False:
+                raise serializers.ValidationError({"detail": "No puedes desactivar tu propia cuenta."})
+            if "role" in attrs and attrs["role"] != self.instance.role:
+                raise serializers.ValidationError({"detail": "No puedes cambiar tu propio rol."})
+        return attrs
+
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, validators=[validate_password])

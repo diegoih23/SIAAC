@@ -7,6 +7,8 @@ from django.core.mail import EmailMultiAlternatives
 from email.mime.image import MIMEImage
 import requests
 
+from apps.deteccion.models import OBJECT_CLASS_LABELS
+
 
 def send_siaac_otp_email(*, recipient, subject, code, title, message, expires="10 minutos"):
     """Envía una versión HTML y otra de texto plano del correo OTP."""
@@ -69,7 +71,7 @@ def send_siaac_otp_email(*, recipient, subject, code, title, message, expires="1
 
 def send_siaac_detection_email(*, recipient, event):
     """Envía una alerta visual con una previsualización de la detección."""
-    object_class = escape(event.object_class)
+    object_class = escape(OBJECT_CLASS_LABELS.get(event.object_class, "No identificado"))
     confidence = f"{event.confidence:.0%}"
     zone_name = escape(event.zone.name)
     detected_at = event.detected_at.strftime("%d/%m/%Y %H:%M")
@@ -81,7 +83,7 @@ def send_siaac_detection_email(*, recipient, event):
 
     text_body = (
         "SIAAC - Alerta de detección\n\n"
-        f"Se detectó: {event.object_class}\n"
+        f"Se detectó: {object_class}\n"
         f"Confianza: {confidence}\n"
         f"Zona: {event.zone.name}\n"
         f"Fecha: {detected_at}\n\n"
@@ -123,7 +125,7 @@ def send_siaac_detection_email(*, recipient, event):
             json={
                 "sender": {"email": from_email, "name": "SIAAC"},
                 "to": [{"email": recipient}],
-                "subject": f"Alerta SIAAC: {event.object_class} detectado",
+                "subject": f"Alerta SIAAC: {object_class} detectado",
                 "textContent": text_body,
                 "htmlContent": html_body,
             },
@@ -133,7 +135,7 @@ def send_siaac_detection_email(*, recipient, event):
         return
 
     email = EmailMultiAlternatives(
-        subject=f"Alerta SIAAC: {event.object_class} detectado",
+        subject=f"Alerta SIAAC: {object_class} detectado",
         body=text_body,
         from_email=from_email,
         to=[recipient],

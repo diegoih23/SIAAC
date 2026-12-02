@@ -1,13 +1,18 @@
 import { useCallback, useEffect, useState } from "react";
-import { Radio, RefreshCw } from "lucide-react";
+import { Camera, Map, Radio, RefreshCw } from "lucide-react";
+import StatCard from "../../../components/ui/StatCard";
+import { useFeedback } from "../../../components/ui/Feedback";
+import { requestMessage } from "../../../utils/requestMessage";
 import EmptyState from "../../../components/ui/EmptyState";
 import { useApi } from "../../../hooks/useApi";
 import { useWebSocket } from "../../../hooks/useWebSocket";
 import { endpoints } from "../../../api/endpoints";
+import { detectionLabel } from "../../../utils/detectionLabels";
 import ZoneMonitorCard from "../components/ZoneMonitorCard";
 import monitoringService from "../services/monitoringService";
 
 export default function MonitoringPage() {
+  const { notify } = useFeedback();
   const { items: zones, loading, reload } = useApi(endpoints.crops.zones, { params: { is_active: true } });
   const { items: cameras } = useApi(endpoints.monitoring.cameras);
   const [readings, setReadings] = useState({});
@@ -23,10 +28,10 @@ export default function MonitoringPage() {
         grouped[reading.zone][reading.sensor_type] = reading;
       });
       setReadings(grouped);
-    } catch {
-      // El tablero sigue funcionando con los datos del WebSocket.
+    } catch (error) {
+      notify(requestMessage(error, "No se pudieron actualizar las lecturas de los sensores."), "error");
     }
-  }, []);
+  }, [notify]);
 
   useEffect(() => {
     loadLatest();
@@ -61,6 +66,11 @@ export default function MonitoringPage() {
         </div>
       </header>
 
+      <div className="stats-grid telemetry-stats">
+        <StatCard label="Zonas en pantalla" value={loading ? "—" : zones.length} icon={Map} to="/zones" />
+        <StatCard label="Cámaras registradas en la página" value={cameras.length} icon={Camera} />
+        <StatCard label="Eventos en esta sesión" value={feed.length} hint="Últimos ocho recibidos" icon={Radio} />
+      </div>
       <div className="monitor-grid">
         {zones.map((zone) => (
           <ZoneMonitorCard
@@ -81,7 +91,7 @@ export default function MonitoringPage() {
         {feed.length === 0 ? <p className="muted">Sin eventos recientes.</p> : feed.map((item, index) => (
           <div className="feed-item" key={`${item.id || index}-${index}`}>
             <span className="pulse-dot" />
-            <p><strong>{item.object_class || item.name || "Evento"}</strong> · zona {item.zone_name || item.zone || "—"}</p>
+            <p><strong>{item.object_class_display || detectionLabel(item.object_class) || item.name || "Evento"}</strong> · zona {item.zone_name || item.zone || "—"}</p>
             <small>{item.detected_at ? new Date(item.detected_at).toLocaleTimeString("es-CO") : "ahora"}</small>
           </div>
         ))}

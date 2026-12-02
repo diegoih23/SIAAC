@@ -17,6 +17,7 @@ def on_detection_event(sender, instance: DetectionEvent, created: bool, **kwargs
         "zone": instance.zone_id,
         "zone_name": instance.zone.name,
         "object_class": instance.object_class,
+        "object_class_display": instance.get_object_class_display(),
         "confidence": instance.confidence,
         "detected_at": instance.detected_at.isoformat(),
         "status": instance.status,

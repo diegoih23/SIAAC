@@ -8,6 +8,9 @@ import { endpoints } from "../../../api/endpoints";
 import cropsService from "../services/cropsService";
 import { useAuthStore } from "../../../store/authStore";
 import LocationPicker from "../components/LocationPicker";
+import ZonePreview from "../components/ZonePreview";
+import { useFeedback } from "../../../components/ui/Feedback";
+import { requestMessage } from "../../../utils/requestMessage";
 
 const EMPTY = {
   name: "", code: "", crop: "", description: "",
@@ -15,20 +18,19 @@ const EMPTY = {
 };
 
 export default function ZonesPage() {
+  const { confirm, notify } = useFeedback();
   const user = useAuthStore((state) => state.user);
   const canManage = user?.role === "ADMIN";
-  const { items, reload, loading, error } = useApi(endpoints.crops.zones);
+  const { items, reload, loading } = useApi(endpoints.crops.zones);
   const { items: crops } = useApi(endpoints.crops.crops);
   const [form, setForm] = useState(EMPTY);
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [actionError, setActionError] = useState("");
 
   const submit = async (event) => {
     event.preventDefault();
     setSaving(true);
-    setActionError("");
     const payload = {
       ...form,
       crop: form.crop || null,
@@ -39,12 +41,11 @@ export default function ZonesPage() {
     try {
       if (editing) await cropsService.updateZone(editing.id, payload);
       else await cropsService.createZone(payload);
+      notify(`Zona «${form.name}» guardada.`);
       closeForm();
       reload();
     } catch (requestError) {
-      const data = requestError.response?.data;
-      setActionError(data?.detail || (data && typeof data === "object"
-        ? Object.values(data).flat().join(" ") : "No se pudo guardar la zona."));
+      notify(requestMessage(requestError, "No se pudo guardar la zona."), "error");
     } finally {
       setSaving(false);
     }
@@ -62,25 +63,23 @@ export default function ZonesPage() {
       area_m2: zone.area_m2 ?? "",
       is_active: zone.is_active,
     });
-    setActionError("");
     setShowForm(true);
   };
 
   const deleteZone = async (zone) => {
-    if (!window.confirm(`¿Eliminar la zona "${zone.name}"?`)) return;
-    setActionError("");
+    if (!await confirm(`¿Eliminar la zona "${zone.name}"?`)) return;
     try {
       await cropsService.deleteZone(zone.id);
+      notify(`Zona «${zone.name}» eliminada.`);
       reload();
     } catch (requestError) {
-      setActionError(requestError.response?.data?.detail || "No se pudo eliminar la zona.");
+      notify(requestMessage(requestError, "No se pudo eliminar la zona."), "error");
     }
   };
 
   const closeForm = () => {
     setForm(EMPTY);
     setEditing(null);
-    setActionError("");
     setShowForm(false);
   };
 
@@ -124,13 +123,11 @@ export default function ZonesPage() {
               onChange={(latitude, longitude) => setForm({ ...form, latitude, longitude })}
             />
             <label className="form-field-wide">Descripción<textarea rows="3" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></label>
-            {actionError && <p className="form-error form-field-wide">{actionError}</p>}
             <button className="btn btn-primary" disabled={saving}>{saving ? "Guardando…" : editing ? "Guardar cambios" : "Guardar"}</button>
           </form>
         </Card>
       )}
 
-      {(error || (actionError && !showForm)) && <p className="form-error">{error || actionError}</p>}
       <div className="zone-grid">
         {items.map((zone) => (
           <article className="zone-card" key={zone.id}>
@@ -139,6 +136,7 @@ export default function ZonesPage() {
               <StatusBadge status={zone.is_active ? "ONLINE" : "OFFLINE"} label={zone.is_active ? "Activa" : "Inactiva"} />
             </header>
             <h3>{zone.name}</h3>
+            <ZonePreview zone={zone} />
             <p className="muted">{zone.crop_name || "Sin cultivo asignado"}</p>
             <footer>
               <span><MapPin size={14} /> {zone.latitude ?? "—"}, {zone.longitude ?? "—"}</span>

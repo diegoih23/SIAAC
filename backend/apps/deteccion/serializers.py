@@ -28,7 +28,7 @@ class AIModelSerializer(serializers.ModelSerializer):
 class DetectionEventSerializer(serializers.ModelSerializer):
     zone_name = serializers.CharField(source="zone.name", read_only=True)
     device_name = serializers.CharField(source="device.name", read_only=True)
-    object_class_display = serializers.CharField(source="get_status_display", read_only=True)
+    object_class_display = serializers.CharField(source="get_object_class_display", read_only=True)
     image_url = serializers.SerializerMethodField()
 
     class Meta:
