@@ -4,10 +4,9 @@
 
 | Componente | Modelo sugerido | Alimentación |
 | --- | --- | --- |
-| Microcontrolador | ESP32 DevKit V1 | 5 V / 500 mA |
+| Microcontrolador | ESP32-S3 N16R8 (DevKitC-1) | 5 V / 500 mA |
 | Sensor de movimiento | HC-SR501 (PIR) | 5 V |
-| Bocina / sirena | Módulo buzzer activo 5 V o relé + sirena 12 V | 5 V / 12 V |
-| Luz disuasiva | LED de alta potencia o reflector 12 V vía relé | 12 V |
+| Buzzer | Buzzer activo 5 V + 2N2222 | 5 V |
 | Cámara nocturna | Módulo IR-CUT 1080p (conectada a la Raspberry Pi) | 5 V |
 | Fuente | 12 V 3 A + regulador 5 V 3 A (LM2596) | — |
 
@@ -15,10 +14,9 @@
 
 | Señal | GPIO ESP32 | Conexión |
 | --- | --- | --- |
-| PIR OUT | GPIO 27 | Salida digital del HC-SR501 |
-| Bocina / sirena | GPIO 26 | Base de transistor NPN (TIP120) + relé |
-| Luz disuasiva | GPIO 25 | Módulo relé de 1 canal |
-| LED de estado | GPIO 2 | LED integrado de la placa |
+| PIR OUT | GPIO 21 | Salida digital del HC-SR501 |
+| Buzzer | GPIO 47 | Base del 2N2222 mediante resistencia de 1 kΩ |
+| LED de estado | GPIO 48 | LED RGB integrado |
 | GND común | GND | GND de todos los módulos y de la fuente |
 
 ## Recomendaciones eléctricas
@@ -42,9 +40,12 @@
                            ├── relé luz ───── reflector 12V
                            └── LM2596 ── 5V ── ESP32 / PIR
 
-   ESP32 GPIO26 ── R1 1kΩ ── Base TIP120 ── Bobina relé sirena
-   ESP32 GPIO25 ── módulo relé luz
-   ESP32 GPIO27 ── PIR OUT
+    ESP32-S3 GPIO47 ── 1kΩ ── base 2N2222
+    ESP32-S3 GPIO21 ── PIR OUT
+    2N2222 emisor ── GND
+    2N2222 colector ── buzzer (-)
+    buzzer (+) ── 5V
+    base ── 10kΩ ── GND
    GND común en todos los módulos
 ```
 

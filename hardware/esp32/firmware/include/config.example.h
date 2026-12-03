@@ -2,8 +2,8 @@
 #pragma once
 
 // ------------------------- Red -------------------------
-#define WIFI_SSID       "NOMBRE_DE_LA_RED"
-#define WIFI_PASSWORD   "CLAVE_WIFI"
+#define WIFI_SSID       "Nettplus_LIVIA-1_5G"
+#define WIFI_PASSWORD   "Carlivia60"
 
 // ---------------------- Backend SIAAC ------------------
 // IP de la computadora que ejecuta Django (no usar localhost en el ESP32)
@@ -22,10 +22,10 @@
 #define MQTT_TOPIC_HB   "siaac/zones/1/heartbeat"
 
 // ------------------------- Pines -----------------------
-#define PIN_PIR         27   // Sensor de movimiento PIR
-#define PIN_BUZZER      26   // Bocina / sirena
-#define PIN_LIGHT       25   // Luz disuasiva o relé
-#define PIN_LED_STATUS  2    // LED integrado de la placa
+#define PIN_PIR         21   // HC-SR501 OUT
+#define PIN_BUZZER      47   // Base 2N2222 mediante resistencia de 1 kΩ
+#define PIN_LIGHT       -1   // No hay luz física conectada en este montaje
+#define PIN_LED_STATUS  48   // LED RGB integrado del DevKitC-1
 
 // ---------------------- Comportamiento -----------------
 #define PIR_WARMUP_MS       30000UL  // Calibración del PIR al iniciar
@@ -39,7 +39,8 @@
 #define CAMERA_FRAME_SIZE    FRAMESIZE_VGA
 #define CAMERA_JPEG_QUALITY  12
 
-// Pines AI-Thinker ESP32-CAM. Ajustar si se utiliza otro módulo.
+// Pinout pendiente: la cámara FPC integrada no debe usar el pinout
+// AI-Thinker ESP32-CAM sin confirmar el modelo exacto del sensor y la placa.
 #define CAM_PIN_PWDN         32
 #define CAM_PIN_RESET        -1
 #define CAM_PIN_XCLK         0

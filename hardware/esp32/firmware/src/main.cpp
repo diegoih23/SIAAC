@@ -6,7 +6,7 @@
  *   2. Publica/recibe comandos MQTT para activar la bocina y la luz.
  *   3. Envía un heartbeat periódico con su estado.
  *
- * Placa: ESP32 DevKit / WROOM-32. Ver docs/wiring.md para el conexionado.
+ * Placa: ESP32-S3-DevKitC-1. Ver docs/wiring.md para el conexionado.
  */
 #include <Arduino.h>
 #include <WiFi.h>
@@ -105,7 +105,7 @@ void captureAndSendPhoto() {
 
 void setOutputs(bool sirenOn, bool lightOn) {
   digitalWrite(PIN_BUZZER, sirenOn ? HIGH : LOW);
-  digitalWrite(PIN_LIGHT, lightOn ? HIGH : LOW);
+  if (PIN_LIGHT >= 0) digitalWrite(PIN_LIGHT, lightOn ? HIGH : LOW);
 }
 
 void activateDisuasion(const String &action, unsigned long durationMs) {
@@ -199,7 +199,7 @@ void setup() {
   Serial.begin(115200);
   pinMode(PIN_PIR, INPUT);
   pinMode(PIN_BUZZER, OUTPUT);
-  pinMode(PIN_LIGHT, OUTPUT);
+  if (PIN_LIGHT >= 0) pinMode(PIN_LIGHT, OUTPUT);
   pinMode(PIN_LED_STATUS, OUTPUT);
   setOutputs(false, false);
 
