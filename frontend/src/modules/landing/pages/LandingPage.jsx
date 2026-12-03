@@ -59,7 +59,12 @@ function FieldArtwork({ scene }) {
     <div className="art-lamp"><span /><i /></div>
     <div className="sensor-pod"><span className="device-glyph pir-glyph"><Radio size={22} /></span><span><b>Sensor PIR</b><small>detección de movimiento</small></span><strong>ESPERA</strong><div className="sensor-wave wave-one" /><div className="sensor-wave wave-two" /></div>
     <div className="camera-pod"><span className="device-glyph camera-glyph"><Camera size={21} /></span><span><b>Cámara IR-CUT</b><small>captura de evidencia</small></span><i /></div>
-    <div className={`recognition-frame ${scene === 3 ? "is-alert" : ""}`}><span>ANIMAL / 01</span><b>{scene === 3 ? "ALERTA" : "YOLO 11 · 0.94"}</b><i /></div>
+     <div className={`recognition-frame ${scene === 3 ? "is-alert" : ""}`}><span>ANIMAL / 01</span><b>{scene === 3 ? "ALERTA" : "YOLO 11 · 0.94"}</b><i /></div>
+     <div className="observe-flow" aria-label="Flujo de observación">
+       <span className="observe-flow-label"><i /> FLUJO DE OBSERVACIÓN</span>
+       <div className="observe-flow-track"><b>PIR</b><i /><b>IR-CUT</b><i /><b>YOLO</b></div>
+       <small>señal · evidencia · decisión</small>
+     </div>
     <div className="art-wires"><svg viewBox="0 0 600 310" role="presentation"><path d="M55 252 C130 210 155 120 252 155 S382 260 520 104" /><path d="M150 286 C245 228 270 64 405 126 S475 176 560 190" /><path d="M70 130 C210 70 280 170 390 74" /></svg><i /><i /><i /></div>
     <div className="data-packet packet-one">PIR → CAM</div><div className="data-packet packet-two">YOLO / JSON</div>
     <div className="art-status"><i /> {scene === 3 ? "ALERTA ENVIADA" : "SISTEMA ONLINE"} <small>MQTT · 24/7</small></div>
@@ -77,8 +82,10 @@ function HardwareStage({ selected, onSelect }) {
   return <div className="hardware-stage">
     <div className="hardware-map" aria-label="Arquitectura interactiva del nodo SIAAC">
       <svg className="hardware-connections" viewBox="0 0 760 500" role="presentation">
-        <path className="connection-track" d="M150 112 C250 145 280 190 345 230" /><path className="connection-track" d="M610 112 C520 145 485 190 415 230" />
-        <path className="connection-track" d="M150 390 C245 350 280 300 345 270" /><path className="connection-track" d="M610 390 C520 350 485 300 415 270" />
+         <path className="connection-track" d="M190 156 C220 156 218 195 243 195" />
+         <path className="connection-track" d="M570 156 C540 156 542 195 517 195" />
+         <path className="connection-track" d="M190 419 C220 419 218 305 243 305" />
+         <path className="connection-track" d="M570 419 C540 419 542 305 517 305" />
         <circle className="connection-pulse pulse-a" r="5" cx="0" cy="0" /><circle className="connection-pulse pulse-b" r="5" cx="0" cy="0" />
       </svg>
       <div className="circuit-board" role="img" aria-label="Representación ilustrativa del ESP32-S3">
@@ -165,6 +172,7 @@ export default function LandingPage() {
   const [scene, setScene] = useState(0);
   const [selected, setSelected] = useState("esp32");
   const [activeMetric, setActiveMetric] = useState(null);
+  const [owlTransitioning, setOwlTransitioning] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const particles = useMemo(() => Array.from({ length: 24 }, (_, i) => ({ left: `${(i * 41) % 100}%`, top: `${(i * 67) % 100}%`, delay: `${(i % 7) * .4}s` })), []);
 
@@ -173,7 +181,9 @@ export default function LandingPage() {
     reducedRef.current = reduced;
     setReducedMotion(reduced);
     const root = rootRef.current;
-    if (!root || reduced || window.matchMedia("(pointer: coarse)").matches) return undefined;
+    if (!root) return undefined;
+    gsap.set(root.querySelectorAll(".sensor-pod,.camera-pod,.recognition-frame,.art-wires,.observe-flow"), { autoAlpha: 0 });
+    if (reduced || window.matchMedia("(pointer: coarse)").matches) return undefined;
     const observer = Observer.create({
       target: root, type: "wheel", tolerance: 16, preventDefault: true,
       onDown: () => transitionTo(sceneRef.current + 1),
@@ -189,9 +199,21 @@ export default function LandingPage() {
     if (reducedRef.current) {
       sceneRef.current = next;
       setScene(next);
+      const reducedRoot = rootRef.current;
+      if (reducedRoot) {
+        gsap.set(reducedRoot.querySelector(".hardware-stage"), { autoAlpha: next === 2 ? 1 : 0, pointerEvents: next === 2 ? "auto" : "none" });
+        gsap.set(reducedRoot.querySelector(".response-stage"), { autoAlpha: next === 3 ? 1 : 0, pointerEvents: next === 3 ? "auto" : "none" });
+        gsap.set(reducedRoot.querySelector(".quality-stage"), { autoAlpha: next === 4 ? 1 : 0, pointerEvents: next === 4 ? "auto" : "none" });
+        gsap.set(reducedRoot.querySelector(".sensor-pod"), { autoAlpha: next === 1 ? 1 : 0 });
+        gsap.set(reducedRoot.querySelector(".camera-pod"), { autoAlpha: next === 1 ? 1 : 0 });
+        gsap.set(reducedRoot.querySelector(".recognition-frame"), { autoAlpha: next === 3 ? 1 : 0 });
+        gsap.set(reducedRoot.querySelector(".art-wires"), { autoAlpha: next === 1 ? 1 : 0 });
+        gsap.set(reducedRoot.querySelector(".observe-flow"), { autoAlpha: next === 1 ? 1 : 0 });
+      }
       return;
     }
     busyRef.current = true;
+    setOwlTransitioning(true);
     const direction = next > current ? 1 : -1;
     // The destination is the active scene for navigation immediately; the
     // timeline controls how much of it is revealed visually.
@@ -204,36 +226,49 @@ export default function LandingPage() {
     const copies = stage.querySelectorAll("[data-scene-copy]");
     const hardware = stage.querySelector(".hardware-stage");
     const response = stage.querySelector(".response-stage");
+    const quality = stage.querySelector(".quality-stage");
+    const exclusiveStages = [hardware, response, quality].filter(Boolean);
+    const ambientSystems = stage.querySelectorAll(".sensor-pod,.camera-pod,.recognition-frame,.art-wires,.observe-flow");
+    // Keep a single information layer active. The landscape remains
+    // persistent, but previous scene content never stacks with the next one.
+    gsap.killTweensOf([...copies, ...exclusiveStages]);
+    gsap.set(copies, { display: "none", autoAlpha: 0, clearProps: "clipPath,y,transform,opacity" });
+    gsap.set(exclusiveStages, { autoAlpha: 0, pointerEvents: "none", clearProps: "x,scale" });
+    gsap.set(ambientSystems, { autoAlpha: 0, clearProps: "x,y,scale,opacity" });
     const finish = () => {
       gsap.set(copies, { display: "none", autoAlpha: 0, clearProps: "clipPath,y,transform" });
       gsap.set(nextCopy, { display: "block", autoAlpha: 1, clearProps: "clipPath,y,transform" });
       gsap.set(hardware, { autoAlpha: next === 2 ? 1 : 0, pointerEvents: next === 2 ? "auto" : "none", clearProps: "x,scale" });
       gsap.set(response, { autoAlpha: next === 3 ? 1 : 0, pointerEvents: next === 3 ? "auto" : "none", clearProps: "x" });
-      gsap.set(stage.querySelector(".quality-stage"), { autoAlpha: next === 4 ? 1 : 0, pointerEvents: next === 4 ? "auto" : "none", clearProps: "x" });
+      gsap.set(quality, { autoAlpha: next === 4 ? 1 : 0, pointerEvents: next === 4 ? "auto" : "none", clearProps: "x" });
        gsap.set([".art-mountain", ".art-crop", ".art-wires", ".sensor-pod", ".camera-pod", ".recognition-frame"], { clearProps: "x,y,xPercent,yPercent,rotation,rotationX,scale,opacity" });
-      busyRef.current = false;
+       setOwlTransitioning(false);
+       busyRef.current = false;
     };
     const tl = gsap.timeline({ defaults: { ease: "power3.inOut", overwrite: "auto" }, onComplete: finish });
     timelineRef.current = tl;
-    const oldCopy = stage.querySelector(`[data-scene-copy="${current}"]`);
     const nextCopy = stage.querySelector(`[data-scene-copy="${next}"]`);
     tl.set(nextCopy, { display: "block", clipPath: direction > 0 ? "inset(0 0 100% 0)" : "inset(100% 0 0 0)", y: direction * 45, opacity: 0 })
-      .to(oldCopy, { clipPath: direction > 0 ? "inset(0 0 100% 0)" : "inset(100% 0 0 0)", y: direction * -70, opacity: .08, duration: .48 }, 0)
       .to(nextCopy, { clipPath: "inset(0 0 0% 0)", y: 0, autoAlpha: 1, duration: .86 }, .2)
       .fromTo(nextCopy.querySelectorAll(".title-word"), { yPercent: 110, opacity: 0, letterSpacing: ".08em" }, { yPercent: 0, opacity: 1, letterSpacing: "0em", duration: .56, stagger: .055, ease: "power4.out" }, .38)
       .fromTo(nextCopy.querySelector("p"), { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: .45 }, .72)
       .fromTo(nextCopy.querySelectorAll(".scene-steps span,.quality-metrics span,.scene-tag,.hero-actions"), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .42, stagger: .06 }, .82)
       .to(".art-mountain", { xPercent: direction * -9, scale: 1.08, duration: 1.15 }, 0)
       .to(".art-crop", { xPercent: direction * 13, rotation: direction * 3, duration: .9 }, 0)
-      .to(".art-wires", { opacity: next >= 2 ? 1 : .2, scale: next >= 2 ? 1 : .75, duration: .65 }, .35)
-      .to(".sensor-pod,.camera-pod", { x: direction * (next >= 2 ? 70 : -30), y: next >= 2 ? -35 : 20, scale: next >= 2 ? 1.18 : .9, duration: .8 }, .08)
-      .to(".recognition-frame", { opacity: next === 3 ? 1 : .35, scale: next === 3 ? 1.18 : .7, duration: .7 }, .32)
+      .to(".art-wires", { autoAlpha: next === 1 ? 1 : 0, scale: next === 1 ? 1 : .75, duration: .65 }, .35)
+      .to(".observe-flow", { autoAlpha: next === 1 ? 1 : 0, y: next === 1 ? 0 : 16, duration: .55 }, .35)
+      .to(".sensor-pod", { autoAlpha: next === 1 ? 1 : 0, x: direction * (next === 1 ? 70 : -30), y: next === 1 ? -35 : 20, scale: next === 1 ? 1.18 : .9, duration: .8 }, .08)
+      .to(".camera-pod", { autoAlpha: next === 1 ? 1 : 0, x: direction * (next === 1 ? 70 : -30), y: next === 1 ? -35 : 20, scale: next === 1 ? 1.18 : .9, duration: .8 }, .08)
+      .to(".recognition-frame", { autoAlpha: next === 3 ? 1 : 0, scale: next === 3 ? 1.18 : .7, duration: .7 }, .32)
        .to(hardware, { autoAlpha: next === 2 ? 1 : 0, x: next === 2 ? 0 : direction * 55, duration: .75 }, .3)
       .to(response, { autoAlpha: next === 3 ? 1 : 0, x: next === 3 ? 0 : direction * 90, duration: .7 }, .3)
-      .to(stage.querySelector(".quality-stage"), { autoAlpha: next === 4 ? 1 : 0, x: next === 4 ? 0 : direction * 70, duration: .8 }, .25);
+       .to(quality, { autoAlpha: next === 4 ? 1 : 0, x: next === 4 ? 0 : direction * 70, duration: .8 }, .25);
     if (owlAnchor && owlFlight) {
        const stageRect = stage.getBoundingClientRect();
-       const owlTargets = [{ x: 0, y: 0 }, { x: -.04, y: .04 }, { x: .03, y: .06 }, { x: .05, y: .03 }, { x: -.02, y: .075 }];
+        // Keep the anchor inside its reserved column. The visible movement
+        // belongs to the flight layer, so the owl never crosses the copy
+        // column while the next scene is being introduced.
+        const owlTargets = [{ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }];
        const target = owlTargets[next];
        const targetX = target.x * stageRect.width;
        const targetY = target.y * stageRect.height;
@@ -357,7 +392,7 @@ export default function LandingPage() {
     <div className="cinematic-stage" ref={stageRef}>
       <div className="stage-counter"><b>{activeScene.number}</b><span>/ 05</span><i /></div>
        <div className="content-layer">{SCENES.map((item, index) => <SceneContent key={item.id} index={index} onSceneRequest={selectScene} onWordClick={reactToWord} onMetric={highlightMetric} />)}</div>
-       <div className={`owl-layer ${activeMetric ? "has-quality-focus" : ""}`}><div className="persistent-owl" ref={owlRef}><div className="owl-flight" ref={owlFlightRef}><button type="button" aria-label="Búho SIAAC, interactuar" onClick={() => gsap.fromTo(owlFlightRef.current, { y: 0 }, { y: -18, rotation: 5, yoyo: true, repeat: 3, duration: .18 })}><BuhoVigilante eyeX={0} eyeY={0} eyeXRight={0} eyeYRight={0} state={scene === 3 ? "alert" : scene === 2 ? "focus" : "curious"} /></button></div><span className="owl-caption"><i /> observando el entorno</span></div></div>
+       <div className={`owl-layer ${activeMetric ? "has-quality-focus" : ""} ${owlTransitioning ? "is-transitioning" : ""}`}><div className="persistent-owl" ref={owlRef}><div className="owl-flight" ref={owlFlightRef}><button type="button" aria-label="Búho SIAAC, interactuar" onClick={() => gsap.fromTo(owlFlightRef.current, { y: 0 }, { y: -18, rotation: 5, yoyo: true, repeat: 3, duration: .18 })}><BuhoVigilante eyeX={0} eyeY={0} eyeXRight={0} eyeYRight={0} state={scene === 3 ? "alert" : scene === 2 ? "focus" : "curious"} /></button></div><span className="owl-caption"><i /> observando el entorno</span></div></div>
        <div className="landscape-layer"><FieldArtwork scene={scene} /></div>
         <div className="interactive-layer"><div className="stage-special" data-active-metric={activeMetric || ""} data-selected-device={selected}><HardwareStage selected={selected} onSelect={selectHardware} /><ResponseStage /><QualityStage onMetricFocus={focusMetric} /></div></div>
     </div>
