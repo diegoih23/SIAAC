@@ -1,0 +1,64 @@
+{
+  "capture_total_s": {
+    "count": 30,
+    "avg": 1.1627355,
+    "median": 0.5093099999999999,
+    "p95": 2.954103,
+    "max": 6.039564,
+    "codes": {
+      "200": 30
+    }
+  },
+  "health_total_s": {
+    "count": 30,
+    "avg": 0.28950316666666664,
+    "median": 0.2989975,
+    "p95": 0.452575,
+    "max": 0.506449,
+    "codes": {
+      "200": 30
+    }
+  },
+  "jpeg_files": 30,
+  "jpeg_valid": 30,
+  "camera-status.json": {
+    "enabled": true,
+    "initialized": true,
+    "sensor": "OV3660",
+    "sensor_pid": 13920,
+    "init_error": 0,
+    "psram_free": 8332936,
+    "last_frame_bytes": 3455,
+    "last_capture_ms": 17,
+    "frame_id": 1316,
+    "frame_age_ms": 195,
+    "resolution": "QVGA",
+    "jpeg_quality": 12,
+    "fps": 5.0,
+    "capture_fps": 5.0,
+    "delivery_fps": 1.5,
+    "frames_captured": 1316,
+    "frames_failed": 0,
+    "stream_clients": 0,
+    "streaming": false,
+    "free_heap": 225708,
+    "min_free_heap": 221360,
+    "uptime_ms": 263918
+  },
+  "status.json": {
+    "chip": "ESP32-S3",
+    "flash_bytes": 16777216,
+    "psram_detected": true,
+    "psram_bytes": 8388608,
+    "free_heap": 225980,
+    "mac": "84:FC:E6:5B:D2:70",
+    "ip": "192.168.1.27",
+    "rssi": -52,
+    "gateway": "192.168.1.1",
+    "subnet": "255.255.255.0",
+    "wifi_failure": "ninguno",
+    "pir_warmed": true,
+    "motion_count": 0,
+    "camera": "ready"
+  }
+}

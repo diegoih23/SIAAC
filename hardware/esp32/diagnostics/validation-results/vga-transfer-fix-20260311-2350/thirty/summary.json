@@ -1,0 +1,562 @@
+{
+  "requests": 30,
+  "successful": 30,
+  "failed": 0,
+  "all_latency": {
+    "avg": 1.6827604333333332,
+    "median": 1.3063325,
+    "p95": 3.360928,
+    "max": 6.639046
+  },
+  "successful_latency": {
+    "avg": 1.6827604333333332,
+    "median": 1.3063325,
+    "p95": 3.360928,
+    "max": 6.639046
+  },
+  "size_avg": 12035.866666666667,
+  "size_max": 23993,
+  "unique_valid_frames": 30,
+  "records": [
+    {
+      "n": 1,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.019254,
+      "ttfb": 0.15134,
+      "total": 3.12039,
+      "declared": 10867,
+      "received": 10867,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "304",
+      "age": "8"
+    },
+    {
+      "n": 2,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.185677,
+      "ttfb": 0.390627,
+      "total": 0.595732,
+      "declared": 10784,
+      "received": 10784,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "320",
+      "age": "110"
+    },
+    {
+      "n": 3,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.084433,
+      "ttfb": 0.187673,
+      "total": 0.597038,
+      "declared": 10924,
+      "received": 10924,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "323",
+      "age": "25"
+    },
+    {
+      "n": 4,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.015404,
+      "ttfb": 0.085397,
+      "total": 0.392169,
+      "declared": 10918,
+      "received": 10918,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "325",
+      "age": "171"
+    },
+    {
+      "n": 5,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.084928,
+      "ttfb": 0.746814,
+      "total": 1.10872,
+      "declared": 10539,
+      "received": 10539,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "331",
+      "age": "86"
+    },
+    {
+      "n": 6,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.056264,
+      "ttfb": 0.186751,
+      "total": 0.493359,
+      "declared": 10609,
+      "received": 10609,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "333",
+      "age": "147"
+    },
+    {
+      "n": 7,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.068089,
+      "ttfb": 0.091344,
+      "total": 0.278009,
+      "declared": 11003,
+      "received": 11003,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "336",
+      "age": "101"
+    },
+    {
+      "n": 8,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.076287,
+      "ttfb": 0.169624,
+      "total": 0.790361,
+      "declared": 23993,
+      "received": 23993,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "338",
+      "age": "10"
+    },
+    {
+      "n": 9,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.077343,
+      "ttfb": 0.28188,
+      "total": 0.794157,
+      "declared": 11365,
+      "received": 11365,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "342",
+      "age": "129"
+    },
+    {
+      "n": 10,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.084501,
+      "ttfb": 0.092982,
+      "total": 1.006613,
+      "declared": 11845,
+      "received": 11845,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "346",
+      "age": "32"
+    },
+    {
+      "n": 11,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.083562,
+      "ttfb": 4.281305,
+      "total": 4.896139,
+      "declared": 10562,
+      "received": 10562,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "360",
+      "age": "12"
+    },
+    {
+      "n": 12,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.184771,
+      "ttfb": 0.215611,
+      "total": 1.313076,
+      "declared": 10551,
+      "received": 10551,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "376",
+      "age": "77"
+    },
+    {
+      "n": 13,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.08489,
+      "ttfb": 1.675886,
+      "total": 6.639046,
+      "declared": 10704,
+      "received": 10704,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "384",
+      "age": "119"
+    },
+    {
+      "n": 14,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.185196,
+      "ttfb": 0.492305,
+      "total": 1.106149,
+      "declared": 10696,
+      "received": 10696,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "417",
+      "age": "63"
+    },
+    {
+      "n": 15,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.173226,
+      "ttfb": 0.186637,
+      "total": 1.886441,
+      "declared": 10321,
+      "received": 10321,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "421",
+      "age": "176"
+    },
+    {
+      "n": 16,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.123812,
+      "ttfb": 0.841521,
+      "total": 1.565459,
+      "declared": 10167,
+      "received": 10167,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "433",
+      "age": "49"
+    },
+    {
+      "n": 17,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.177304,
+      "ttfb": 0.185357,
+      "total": 3.161805,
+      "declared": 10875,
+      "received": 10875,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "439",
+      "age": "68"
+    },
+    {
+      "n": 18,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.172346,
+      "ttfb": 0.27444,
+      "total": 1.299589,
+      "declared": 11605,
+      "received": 11605,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "455",
+      "age": "45"
+    },
+    {
+      "n": 19,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.0838,
+      "ttfb": 0.186192,
+      "total": 1.329099,
+      "declared": 23577,
+      "received": 23577,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "461",
+      "age": "74"
+    },
+    {
+      "n": 20,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.172489,
+      "ttfb": 0.27435,
+      "total": 0.784993,
+      "declared": 10729,
+      "received": 10729,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "468",
+      "age": "109"
+    },
+    {
+      "n": 21,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.09984,
+      "ttfb": 0.289666,
+      "total": 0.699155,
+      "declared": 10883,
+      "received": 10883,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "472",
+      "age": "134"
+    },
+    {
+      "n": 22,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.078711,
+      "ttfb": 0.180465,
+      "total": 1.717326,
+      "declared": 11086,
+      "received": 11086,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "475",
+      "age": "140"
+    },
+    {
+      "n": 23,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.009566,
+      "ttfb": 0.084464,
+      "total": 1.10806,
+      "declared": 22826,
+      "received": 22826,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "484",
+      "age": "6"
+    },
+    {
+      "n": 24,
+      "exit": 0,
+      "http": 200,
+      "connect": 2.336374,
+      "ttfb": 2.439271,
+      "total": 3.360928,
+      "declared": 10566,
+      "received": 10566,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "501",
+      "age": "65"
+    },
+    {
+      "n": 25,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.287465,
+      "ttfb": 0.49256,
+      "total": 1.313194,
+      "declared": 10679,
+      "received": 10679,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "507",
+      "age": "194"
+    },
+    {
+      "n": 26,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.185622,
+      "ttfb": 0.391684,
+      "total": 2.950487,
+      "declared": 10558,
+      "received": 10558,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "514",
+      "age": "20"
+    },
+    {
+      "n": 27,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.186141,
+      "ttfb": 0.392137,
+      "total": 1.931772,
+      "declared": 10175,
+      "received": 10175,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "528",
+      "age": "194"
+    },
+    {
+      "n": 28,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.182322,
+      "ttfb": 0.192638,
+      "total": 1.0024,
+      "declared": 10780,
+      "received": 10780,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "538",
+      "age": "134"
+    },
+    {
+      "n": 29,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.0834,
+      "ttfb": 0.186619,
+      "total": 1.722125,
+      "declared": 10180,
+      "received": 10180,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "543",
+      "age": "56"
+    },
+    {
+      "n": 30,
+      "exit": 0,
+      "http": 200,
+      "connect": 0.085277,
+      "ttfb": 0.18747,
+      "total": 1.519022,
+      "declared": 10709,
+      "received": 10709,
+      "complete": true,
+      "jpeg": true,
+      "dimensions": [
+        640,
+        480
+      ],
+      "frame_id": "552",
+      "age": "2"
+    }
+  ]
+}

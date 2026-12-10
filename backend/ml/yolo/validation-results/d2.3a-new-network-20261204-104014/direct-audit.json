@@ -1,0 +1,572 @@
+[
+  {
+    "n": 1,
+    "timestamp": "2026-12-04T10:40:44,289604907-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.00751,
+    "ttfb_s": 0.024993,
+    "total_s": 0.35963,
+    "content_length": 40463,
+    "received": 40463,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 2,
+    "timestamp": "2026-12-04T10:40:44,667994850-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.013988,
+    "ttfb_s": 0.166415,
+    "total_s": 0.311057,
+    "content_length": 17151,
+    "received": 17151,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 3,
+    "timestamp": "2026-12-04T10:40:44,999448974-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.009206,
+    "ttfb_s": 0.06285,
+    "total_s": 0.192589,
+    "content_length": 18672,
+    "received": 18672,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 4,
+    "timestamp": "2026-12-04T10:40:45,212506368-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.056523,
+    "ttfb_s": 0.085621,
+    "total_s": 0.194312,
+    "content_length": 18536,
+    "received": 18536,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 5,
+    "timestamp": "2026-12-04T10:40:45,427472730-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.00447,
+    "ttfb_s": 0.025752,
+    "total_s": 0.189096,
+    "content_length": 39935,
+    "received": 39935,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 6,
+    "timestamp": "2026-12-04T10:40:45,636390230-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.00365,
+    "ttfb_s": 0.013126,
+    "total_s": 0.107567,
+    "content_length": 18525,
+    "received": 18525,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 7,
+    "timestamp": "2026-12-04T10:40:45,763328181-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.009107,
+    "ttfb_s": 0.033067,
+    "total_s": 0.086342,
+    "content_length": 18525,
+    "received": 18525,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 8,
+    "timestamp": "2026-12-04T10:40:45,870851307-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.010592,
+    "ttfb_s": 0.019911,
+    "total_s": 0.248937,
+    "content_length": 37974,
+    "received": 37974,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 9,
+    "timestamp": "2026-12-04T10:40:46,140508233-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.007291,
+    "ttfb_s": 0.019792,
+    "total_s": 0.097283,
+    "content_length": 18590,
+    "received": 18590,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 10,
+    "timestamp": "2026-12-04T10:40:46,256601843-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.008492,
+    "ttfb_s": 0.016521,
+    "total_s": 0.069281,
+    "content_length": 16891,
+    "received": 16891,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 11,
+    "timestamp": "2026-12-04T10:40:46,343647211-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.011708,
+    "ttfb_s": 0.021603,
+    "total_s": 0.081437,
+    "content_length": 16891,
+    "received": 16891,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 12,
+    "timestamp": "2026-12-04T10:40:46,446488994-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.00454,
+    "ttfb_s": 0.013091,
+    "total_s": 0.149423,
+    "content_length": 16904,
+    "received": 16904,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 13,
+    "timestamp": "2026-12-04T10:40:46,616869016-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.012571,
+    "ttfb_s": 0.076341,
+    "total_s": 0.128508,
+    "content_length": 17638,
+    "received": 17638,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 14,
+    "timestamp": "2026-12-04T10:40:46,765536484-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.008534,
+    "ttfb_s": 0.037134,
+    "total_s": 0.141434,
+    "content_length": 17638,
+    "received": 17638,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 15,
+    "timestamp": "2026-12-04T10:40:46,924644410-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.021937,
+    "ttfb_s": 0.037475,
+    "total_s": 0.088608,
+    "content_length": 16665,
+    "received": 16665,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 16,
+    "timestamp": "2026-12-04T10:40:47,032802914-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.074536,
+    "ttfb_s": 0.128314,
+    "total_s": 0.171546,
+    "content_length": 17392,
+    "received": 17392,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 17,
+    "timestamp": "2026-12-04T10:40:47,224719260-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.006294,
+    "ttfb_s": 0.021684,
+    "total_s": 0.144829,
+    "content_length": 36601,
+    "received": 36601,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 18,
+    "timestamp": "2026-12-04T10:40:47,390661488-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.016712,
+    "ttfb_s": 0.267641,
+    "total_s": 0.538037,
+    "content_length": 38170,
+    "received": 38170,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 19,
+    "timestamp": "2026-12-04T10:40:47,947009947-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.059639,
+    "ttfb_s": 0.081693,
+    "total_s": 0.237948,
+    "content_length": 36567,
+    "received": 36567,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 20,
+    "timestamp": "2026-12-04T10:40:48,205378867-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.008664,
+    "ttfb_s": 0.096242,
+    "total_s": 0.175746,
+    "content_length": 18757,
+    "received": 18757,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 21,
+    "timestamp": "2026-12-04T10:40:48,403139488-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.014376,
+    "ttfb_s": 0.023129,
+    "total_s": 0.239521,
+    "content_length": 18849,
+    "received": 18849,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 22,
+    "timestamp": "2026-12-04T10:40:48,663342815-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.009327,
+    "ttfb_s": 0.022231,
+    "total_s": 0.102425,
+    "content_length": 18952,
+    "received": 18952,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 23,
+    "timestamp": "2026-12-04T10:40:48,784746033-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.003924,
+    "ttfb_s": 0.019714,
+    "total_s": 0.075437,
+    "content_length": 18952,
+    "received": 18952,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 24,
+    "timestamp": "2026-12-04T10:40:48,876889801-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.005385,
+    "ttfb_s": 0.062122,
+    "total_s": 0.222462,
+    "content_length": 18767,
+    "received": 18767,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 25,
+    "timestamp": "2026-12-04T10:40:49,114138151-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.00442,
+    "ttfb_s": 0.046331,
+    "total_s": 0.125278,
+    "content_length": 18699,
+    "received": 18699,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 26,
+    "timestamp": "2026-12-04T10:40:49,255418485-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.003232,
+    "ttfb_s": 0.016019,
+    "total_s": 0.153649,
+    "content_length": 40775,
+    "received": 40775,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 27,
+    "timestamp": "2026-12-04T10:40:49,425839415-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.010633,
+    "ttfb_s": 0.026363,
+    "total_s": 0.11256,
+    "content_length": 19235,
+    "received": 19235,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 28,
+    "timestamp": "2026-12-04T10:40:49,553354483-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.11921,
+    "ttfb_s": 0.19132,
+    "total_s": 0.286548,
+    "content_length": 18843,
+    "received": 18843,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 29,
+    "timestamp": "2026-12-04T10:40:49,854381948-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.008701,
+    "ttfb_s": 0.019685,
+    "total_s": 0.179748,
+    "content_length": 17606,
+    "received": 17606,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 30,
+    "timestamp": "2026-12-04T10:40:50,047725804-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect_s": 0.004784,
+    "ttfb_s": 0.03507,
+    "total_s": 0.114433,
+    "content_length": 17996,
+    "received": 17996,
+    "frame_id": "X-Frame-Age-Ms:",
+    "frame_age_ms": "",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  }
+]

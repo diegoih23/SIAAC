@@ -1,0 +1,3 @@
+D2.3a direct reference: 30/30 complete JPEG transfers, but frame identity unavailable.
+Historical B1: 84 unique frames/305 s, 0.275 FPS, average age 3978 ms, 23 errors, 23 reconnects.
+A 305-second Django comparison was not executed because the source frame identity contract failed.

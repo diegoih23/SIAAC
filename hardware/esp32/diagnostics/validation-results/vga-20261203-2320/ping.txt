@@ -1,0 +1,33 @@
+PING 192.168.1.27 (192.168.1.27) 56(84) bytes de datos.
+64 bytes desde 192.168.1.27: icmp_seq=1 ttl=64 tiempo=801 ms
+64 bytes desde 192.168.1.27: icmp_seq=2 ttl=64 tiempo=822 ms
+64 bytes desde 192.168.1.27: icmp_seq=3 ttl=64 tiempo=948 ms
+64 bytes desde 192.168.1.27: icmp_seq=4 ttl=64 tiempo=358 ms
+64 bytes desde 192.168.1.27: icmp_seq=5 ttl=64 tiempo=177 ms
+64 bytes desde 192.168.1.27: icmp_seq=6 ttl=64 tiempo=320 ms
+64 bytes desde 192.168.1.27: icmp_seq=7 ttl=64 tiempo=940 ms
+64 bytes desde 192.168.1.27: icmp_seq=8 ttl=64 tiempo=1578 ms
+64 bytes desde 192.168.1.27: icmp_seq=9 ttl=64 tiempo=575 ms
+64 bytes desde 192.168.1.27: icmp_seq=10 ttl=64 tiempo=1211 ms
+64 bytes desde 192.168.1.27: icmp_seq=11 ttl=64 tiempo=1290 ms
+64 bytes desde 192.168.1.27: icmp_seq=12 ttl=64 tiempo=493 ms
+64 bytes desde 192.168.1.27: icmp_seq=15 ttl=64 tiempo=1710 ms
+64 bytes desde 192.168.1.27: icmp_seq=16 ttl=64 tiempo=688 ms
+64 bytes desde 192.168.1.27: icmp_seq=17 ttl=64 tiempo=198 ms
+64 bytes desde 192.168.1.27: icmp_seq=18 ttl=64 tiempo=292 ms
+64 bytes desde 192.168.1.27: icmp_seq=19 ttl=64 tiempo=1012 ms
+64 bytes desde 192.168.1.27: icmp_seq=20 ttl=64 tiempo=780 ms
+64 bytes desde 192.168.1.27: icmp_seq=21 ttl=64 tiempo=380 ms
+64 bytes desde 192.168.1.27: icmp_seq=22 ttl=64 tiempo=379 ms
+64 bytes desde 192.168.1.27: icmp_seq=23 ttl=64 tiempo=1084 ms
+64 bytes desde 192.168.1.27: icmp_seq=24 ttl=64 tiempo=355 ms
+64 bytes desde 192.168.1.27: icmp_seq=25 ttl=64 tiempo=2631 ms
+64 bytes desde 192.168.1.27: icmp_seq=26 ttl=64 tiempo=1586 ms
+64 bytes desde 192.168.1.27: icmp_seq=27 ttl=64 tiempo=970 ms
+64 bytes desde 192.168.1.27: icmp_seq=28 ttl=64 tiempo=176 ms
+64 bytes desde 192.168.1.27: icmp_seq=29 ttl=64 tiempo=916 ms
+64 bytes desde 192.168.1.27: icmp_seq=30 ttl=64 tiempo=325 ms
+
+--- 192.168.1.27 estadísticas ping ---
+30 paquetes transmitidos, 28 recibidos, 6.66667% packet loss, time 29248ms
+rtt min/avg/max/mdev = 175.666/821.333/2630.597/559.558 ms, pipe 3

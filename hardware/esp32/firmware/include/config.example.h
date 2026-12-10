@@ -2,8 +2,8 @@
 #pragma once
 
 // ------------------------- Red -------------------------
-#define WIFI_SSID       "Nettplus_LIVIA-1_5G"
-#define WIFI_PASSWORD   "Carlivia60"
+#define WIFI_SSID       "NOMBRE_DE_RED_2_4_GHZ"
+#define WIFI_PASSWORD   "CAMBIAR_CONTRASENA_LOCAL"
 
 // ---------------------- Backend SIAAC ------------------
 // IP de la computadora que ejecuta Django (no usar localhost en el ESP32)
@@ -11,7 +11,7 @@
 #define API_PORT        8000
 #define API_BASE_PATH   "/api/v1"
 #define DEVICE_SERIAL   "ESP32-SIAAC-001"
-#define DEVICE_API_KEY  "demo-api-key-esp32-001"
+#define DEVICE_API_KEY  "CAMBIAR_CLAVE_LOCAL"
 #define ZONE_ID         1
 
 // ------------------------- MQTT ------------------------

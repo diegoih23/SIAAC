@@ -1,0 +1,4 @@
+juan       38391   38147  0 10:13 pts/3    00:00:00 npm run dev
+juan       38402   38391  0 10:13 pts/3    00:00:18 node /home/juan/Procesos_SFTW/SIAAC/SIAAC/frontend/node_modules/.bin/vite
+juan      123184   36298  3 12:57 pts/2    00:00:00 python manage.py runserver 0.0.0.0:8000
+juan      123196  123184 26 12:57 pts/2    00:00:03 /home/juan/Procesos_SFTW/SIAAC/SIAAC/backend/.venv/bin/python manage.py runserver 0.0.0.0:8000

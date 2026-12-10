@@ -12,12 +12,32 @@ import { useAuthStore } from "../../../store/authStore";
 const EMPTY = { name: "", device_type: "ESP32", serial_number: "", zone: "" };
 
 export default function DevicesPage() {
-  const { run } = useFeedback();
+  const { run, notify } = useFeedback();
   const canManage = useAuthStore((state) => state.user?.role === "ADMIN");
   const { items, reload, loading } = useApi(endpoints.detection.devices);
   const { items: zones } = useApi(endpoints.crops.zones);
   const [form, setForm] = useState(EMPTY);
   const [showForm, setShowForm] = useState(false);
+  const [checkingId, setCheckingId] = useState(null);
+
+  const checkDevice = async (device) => {
+    setCheckingId(device.id);
+    try {
+      const { data } = await detectionService.hardwareStatus(device.id);
+      notify(data.ok ? "Dispositivo ONLINE: comunicación física confirmada." : "Dispositivo OFFLINE.", data.ok ? "success" : "error");
+    } catch (error) {
+      const current = error.response?.data?.device?.status;
+      notify(
+        current === "OFFLINE"
+          ? "Dispositivo OFFLINE: la ESP32 no responde."
+          : "No se pudo comprobar el estado del dispositivo.",
+        "error",
+      );
+    } finally {
+      setCheckingId(null);
+      reload();
+    }
+  };
 
   const submit = async (event) => {
     event.preventDefault();
@@ -82,8 +102,8 @@ export default function DevicesPage() {
               <div><dt>Última señal</dt><dd>{device.last_seen ? new Date(device.last_seen).toLocaleString("es-CO") : "—"}</dd></div>
             </dl>
             {canManage && <footer>
-              <button className="btn btn-ghost" onClick={async () => { if (await run(() => detectionService.heartbeat(device.id, {}), "Se actualizó la última señal registrada.")) reload(); }}>
-                <Wifi size={14} /> Probar conexión
+              <button className="btn btn-ghost" disabled={checkingId === device.id} onClick={() => checkDevice(device)}>
+                <Wifi size={14} /> {checkingId === device.id ? "Comprobando…" : "Comprobar estado"}
               </button>
             </footer>}
           </article>

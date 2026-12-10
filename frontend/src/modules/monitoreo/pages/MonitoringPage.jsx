@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Camera, Map, Radio, RefreshCw } from "lucide-react";
 import StatCard from "../../../components/ui/StatCard";
 import { useFeedback } from "../../../components/ui/Feedback";
@@ -10,14 +10,53 @@ import { endpoints } from "../../../api/endpoints";
 import { detectionLabel } from "../../../utils/detectionLabels";
 import ZoneMonitorCard from "../components/ZoneMonitorCard";
 import monitoringService from "../services/monitoringService";
+import detectionService from "../../deteccion/services/detectionService";
+import useCameraMonitoring from "../hooks/useCameraMonitoring";
+import CameraViewer from "../components/CameraViewer";
 
 export default function MonitoringPage() {
   const { notify } = useFeedback();
   const { items: zones, loading, reload } = useApi(endpoints.crops.zones, { params: { is_active: true } });
   const { items: cameras } = useApi(endpoints.monitoring.cameras);
+  const { items: devices } = useApi(endpoints.detection.devices, { params: { device_type: "ESP32" } });
   const [readings, setReadings] = useState({});
   const [feed, setFeed] = useState([]);
   const [connected, setConnected] = useState(false);
+  const [hardware, setHardware] = useState({});
+  const [selectedDeviceId, setSelectedDeviceId] = useState("");
+  const hardwarePollRef = useRef(0);
+  const selectedDevice = devices.find((device) => String(device.id) === String(selectedDeviceId));
+  const camera = useCameraMonitoring(selectedDevice?.id);
+
+  const pollHardware = useCallback(async () => {
+    const pollId = ++hardwarePollRef.current;
+    setHardware((previous) => Object.fromEntries(
+      devices.map((device) => [device.id, { ...previous[device.id], state: "CHECKING" }]),
+    ));
+    const results = await Promise.all(devices.map(async (device) => {
+      try {
+        const { data } = await detectionService.hardwareStatus(device.id);
+        return [device.id, { ...data, state: data.ok ? "ONLINE" : "OFFLINE", checkedAt: Date.now() }];
+      } catch (error) {
+        const body = error.response?.data;
+        return [device.id, {
+          ...(body?.device || {}),
+          ok: false,
+          state: body?.device?.status === "OFFLINE" ? "OFFLINE" : "UNKNOWN",
+          error: body?.error || "Backend no disponible",
+          checkedAt: Date.now(),
+        }];
+      }
+    }));
+    if (pollId !== hardwarePollRef.current) return;
+    setHardware(Object.fromEntries(results));
+  }, [devices]);
+
+  useEffect(() => {
+    pollHardware();
+    const interval = window.setInterval(pollHardware, 15000);
+    return () => window.clearInterval(interval);
+  }, [pollHardware]);
 
   const loadLatest = useCallback(async () => {
     try {
@@ -48,10 +87,27 @@ export default function MonitoringPage() {
     if (["detection.event", "device.registered"].includes(message.event)) {
       setFeed((prev) => [message.payload, ...prev].slice(0, 8));
     }
+    if (message.event === "device.status") {
+      setHardware((prev) => ({
+        ...prev,
+        [message.payload.id]: {
+          ...prev[message.payload.id],
+          ok: message.payload.status === "ONLINE",
+          state: message.payload.status,
+          device: message.payload,
+          checkedAt: Date.now(),
+        },
+      }));
+    }
   }, []);
 
   const { status } = useWebSocket("/ws/monitoring/", { onMessage: handleMessage });
   useEffect(() => setConnected(status === "connected"), [status]);
+  useEffect(() => {
+    camera.refreshStatus();
+    const interval = window.setInterval(camera.refreshStatus, 5000);
+    return () => window.clearInterval(interval);
+  }, [camera.refreshStatus]);
 
   return (
     <div className="page">
@@ -71,6 +127,37 @@ export default function MonitoringPage() {
         <StatCard label="Cámaras registradas en la página" value={cameras.length} icon={Camera} />
         <StatCard label="Eventos en esta sesión" value={feed.length} hint="Últimos ocho recibidos" icon={Radio} />
       </div>
+      <section className="event-feed">
+        <h3>Estado del hardware ESP32</h3>
+        {devices.length === 0 && <p className="muted">No hay ESP32 registradas.</p>}
+        {devices.map((device) => {
+          const probe = hardware[device.id] || { state: "UNKNOWN", device };
+          const data = probe?.data || probe?.metadata?.hardware_status;
+          const label = { ONLINE: "ONLINE", OFFLINE: "OFFLINE", UNKNOWN: "UNKNOWN", CHECKING: "CHECKING" }[probe.state] || "UNKNOWN";
+          return (
+            <div className="feed-item" key={device.id}>
+              <span className="pulse-dot" />
+              <p><strong>{device.name}</strong> · {label} · IP {data?.ip || device.ip_address || "—"}
+                <br /><small>MAC {data?.mac || "—"} · RSSI {data?.rssi ?? "—"} dBm · Flash {data?.flash_bytes ?? "—"} · PSRAM {data?.psram_detected ? "disponible" : "no disponible"} · RAM {data?.free_heap ?? "—"} · Cámara {data?.camera || "deshabilitada"} · PIR/buzzer: pendientes de validación</small>
+              </p>
+              <small>{device.last_seen ? new Date(device.last_seen).toLocaleString("es-CO") : "sin comunicación"}</small>
+            </div>
+          );
+        })}
+      </section>
+      <section className="event-feed camera-section">
+        <div className="camera-selector">
+          <div>
+            <h3>Monitoreo visual</h3>
+            <p className="muted">La cámara utiliza el último JPEG válido del dispositivo seleccionado.</p>
+          </div>
+          <select value={selectedDeviceId} onChange={(event) => setSelectedDeviceId(event.target.value)} aria-label="Seleccionar dispositivo">
+            <option value="">Selecciona un dispositivo</option>
+            {devices.map((device) => <option key={device.id} value={device.id}>{device.name} · ID {device.id}</option>)}
+          </select>
+        </div>
+        {selectedDevice ? <CameraViewer device={selectedDevice} camera={camera} onStart={camera.start} onStop={camera.stop} /> : <p className="muted">Selecciona una ESP32 para iniciar el monitoreo.</p>}
+      </section>
       <div className="monitor-grid">
         {zones.map((zone) => (
           <ZoneMonitorCard

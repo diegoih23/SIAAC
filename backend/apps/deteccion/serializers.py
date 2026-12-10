@@ -11,11 +11,10 @@ class DeviceSerializer(serializers.ModelSerializer):
         model = Device
         fields = (
             "id", "name", "device_type", "device_type_display", "serial_number",
-            "zone", "zone_name", "ip_address", "api_key", "firmware_version",
+            "zone", "zone_name", "ip_address", "firmware_version",
             "status", "last_seen", "metadata", "created_at", "updated_at",
         )
-        read_only_fields = ("api_key", "last_seen", "created_at", "updated_at")
-        extra_kwargs = {"api_key": {"read_only": True}}
+        read_only_fields = ("last_seen", "created_at", "updated_at")
 
 
 class AIModelSerializer(serializers.ModelSerializer):

@@ -1,0 +1,1 @@
+<!doctype html><meta charset='utf-8'><title>SIAAC</title><h1>SIAAC / ESP32-S3</h1><p>Diagnóstico activo.</p><ul><li><a href='/status'>/status</a></li><li><a href='/health'>/health</a></li></ul>

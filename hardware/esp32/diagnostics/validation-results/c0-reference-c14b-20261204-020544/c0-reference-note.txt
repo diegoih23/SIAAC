@@ -1,0 +1,1 @@
+Referencia contemporánea C0: 30 solicitudes secuenciales. Auditoría posterior: 22 transferencias completas, 8 fallidas o sin archivo completo. El dispositivo permaneció operativo; la red presentó variabilidad y el firmware registró una desconexión/escritura cero durante la ventana.

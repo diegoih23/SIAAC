@@ -2,11 +2,28 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
+import threading
 
 import cv2
 import numpy as np
 
 logger = logging.getLogger(__name__)
+
+
+def resolve_weights_path(weights: str) -> str:
+    """Resolve an existing local model and prevent implicit downloads."""
+    candidate = Path(weights).expanduser()
+    if not candidate.is_absolute():
+        try:
+            from django.conf import settings
+            candidate = Path(settings.BASE_DIR) / candidate
+        except Exception:
+            candidate = Path(__file__).resolve().parents[2] / candidate
+    candidate = candidate.resolve()
+    if not candidate.is_file():
+        raise FileNotFoundError(f"Peso YOLO local no encontrado: {candidate}")
+    return str(candidate)
 
 SUPPORTED_SPECIES = {
     "bird": "bird", "ave": "bird",
@@ -30,6 +47,7 @@ class YoloDetector:
 
     _instance: "YoloDetector | None" = None
     _model = None
+    _model_lock = threading.RLock()
 
     def __new__(cls, *args, **kwargs):
         if cls._instance is None:
@@ -42,23 +60,27 @@ class YoloDetector:
         self.confidence = confidence
 
     def load(self):
-        if self._model is None:
-            from ultralytics import YOLO
+        with self._model_lock:
+            if self._model is None:
+                from ultralytics import YOLO
 
-            logger.info("Cargando modelo YOLO: %s en %s", self.weights, self.device)
-            self._model = YOLO(self.weights)
+                logger.info("Cargando modelo YOLO: %s en %s", self.weights, self.device)
+                weights_path = resolve_weights_path(self.weights)
+                logger.info("Cargando modelo YOLO local: %s en %s", weights_path, self.device)
+                self._model = YOLO(weights_path)
         return self._model
 
     def predict(self, source, conf: float | None = None, classes: list[int] | None = None) -> list[dict]:
         """Ejecuta inferencia sobre una ruta, frame numpy o PIL.Image."""
         model = self.load()
-        results = model.predict(
-            source=source,
-            conf=conf if conf is not None else self.confidence,
-            device=self.device,
-            classes=classes,
-            verbose=False,
-        )
+        with self._model_lock:
+            results = model.predict(
+                source=source,
+                conf=conf if conf is not None else self.confidence,
+                device=self.device,
+                classes=classes,
+                verbose=False,
+            )
         detections: list[dict] = []
         for result in results:
             names = result.names

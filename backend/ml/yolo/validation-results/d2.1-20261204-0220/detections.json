@@ -1,0 +1,1434 @@
+[
+  {
+    "device": "cpu",
+    "n": 1,
+    "image_id": "Hairz",
+    "decode_ms": 0.7400659997074399,
+    "inference_postprocess_ms": 37.28204899744014,
+    "total_ms": 38.02211499714758,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.8943,
+        "bbox": [
+          52.53,
+          5.12,
+          303.75,
+          236.48
+        ]
+      }
+    ],
+    "ram_available": 5269528576,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 2,
+    "image_id": "Image1",
+    "decode_ms": 7.831462997273775,
+    "inference_postprocess_ms": 45.02372199931415,
+    "total_ms": 52.85518499658792,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9168,
+        "bbox": [
+          659.21,
+          243.83,
+          936.35,
+          567.98
+        ]
+      }
+    ],
+    "ram_available": 5252001792,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 3,
+    "image_id": "Image2",
+    "decode_ms": 1.7459939990658313,
+    "inference_postprocess_ms": 41.57952400055365,
+    "total_ms": 43.32551799961948,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9594,
+        "bbox": [
+          197.61,
+          194.91,
+          373.49,
+          466.22
+        ]
+      },
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.5681,
+        "bbox": [
+          0.59,
+          301.12,
+          101.68,
+          466.58
+        ]
+      }
+    ],
+    "ram_available": 5308923904,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 4,
+    "image_id": "caballo3",
+    "decode_ms": 9.372329997859197,
+    "inference_postprocess_ms": 47.42779700245592,
+    "total_ms": 56.800127000315115,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9534,
+        "bbox": [
+          562.12,
+          287.22,
+          1001.61,
+          1043.12
+        ]
+      }
+    ],
+    "ram_available": 5310234624,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 5,
+    "image_id": "perro",
+    "decode_ms": 1.431119002518244,
+    "inference_postprocess_ms": 51.69868400116684,
+    "total_ms": 53.12980300368508,
+    "detections": [
+      {
+        "class_id": 16,
+        "object_class": "dog",
+        "confidence": 0.4033,
+        "bbox": [
+          166.36,
+          77.99,
+          391.87,
+          463.67
+        ]
+      }
+    ],
+    "ram_available": 5311135744,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 6,
+    "image_id": "vaca",
+    "decode_ms": 1.3029980000283103,
+    "inference_postprocess_ms": 37.41482799887308,
+    "total_ms": 38.71782599890139,
+    "detections": [
+      {
+        "class_id": 19,
+        "object_class": "cow",
+        "confidence": 0.8236,
+        "bbox": [
+          195.42,
+          196.75,
+          549.64,
+          346.72
+        ]
+      }
+    ],
+    "ram_available": 5306753024,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 7,
+    "image_id": "capture",
+    "decode_ms": 0.7264400010171812,
+    "inference_postprocess_ms": 36.515842999506276,
+    "total_ms": 37.24228300052346,
+    "detections": [],
+    "ram_available": 5306761216,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 8,
+    "image_id": "Hairz",
+    "decode_ms": 0.599710998358205,
+    "inference_postprocess_ms": 36.6294769992237,
+    "total_ms": 37.2291879975819,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.8943,
+        "bbox": [
+          52.53,
+          5.12,
+          303.75,
+          236.48
+        ]
+      }
+    ],
+    "ram_available": 5306257408,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 9,
+    "image_id": "Image1",
+    "decode_ms": 9.017942000355106,
+    "inference_postprocess_ms": 38.655148000543704,
+    "total_ms": 47.67309000089881,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9168,
+        "bbox": [
+          659.21,
+          243.83,
+          936.35,
+          567.98
+        ]
+      }
+    ],
+    "ram_available": 5307056128,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 10,
+    "image_id": "Image2",
+    "decode_ms": 1.7177000008814503,
+    "inference_postprocess_ms": 37.28009499900509,
+    "total_ms": 38.99779499988654,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9594,
+        "bbox": [
+          197.61,
+          194.91,
+          373.49,
+          466.22
+        ]
+      },
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.5681,
+        "bbox": [
+          0.59,
+          301.12,
+          101.68,
+          466.58
+        ]
+      }
+    ],
+    "ram_available": 5313245184,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 11,
+    "image_id": "caballo3",
+    "decode_ms": 9.881450001557823,
+    "inference_postprocess_ms": 42.35172100015916,
+    "total_ms": 52.23317100171698,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9534,
+        "bbox": [
+          562.12,
+          287.22,
+          1001.61,
+          1043.12
+        ]
+      }
+    ],
+    "ram_available": 5314195456,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 12,
+    "image_id": "perro",
+    "decode_ms": 1.2459299978218041,
+    "inference_postprocess_ms": 34.18115900058183,
+    "total_ms": 35.42708899840363,
+    "detections": [
+      {
+        "class_id": 16,
+        "object_class": "dog",
+        "confidence": 0.4033,
+        "bbox": [
+          166.36,
+          77.99,
+          391.87,
+          463.67
+        ]
+      }
+    ],
+    "ram_available": 5307625472,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 13,
+    "image_id": "vaca",
+    "decode_ms": 1.3437550005619414,
+    "inference_postprocess_ms": 39.674912000918994,
+    "total_ms": 41.018667001480935,
+    "detections": [
+      {
+        "class_id": 19,
+        "object_class": "cow",
+        "confidence": 0.8236,
+        "bbox": [
+          195.42,
+          196.75,
+          549.64,
+          346.72
+        ]
+      }
+    ],
+    "ram_available": 5304594432,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 14,
+    "image_id": "capture",
+    "decode_ms": 1.0850360013137106,
+    "inference_postprocess_ms": 44.57086799811805,
+    "total_ms": 45.65590399943176,
+    "detections": [],
+    "ram_available": 5297876992,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 15,
+    "image_id": "Hairz",
+    "decode_ms": 0.6225239994819276,
+    "inference_postprocess_ms": 34.94173400031286,
+    "total_ms": 35.56425799979479,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.8943,
+        "bbox": [
+          52.53,
+          5.12,
+          303.75,
+          236.48
+        ]
+      }
+    ],
+    "ram_available": 5296959488,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 16,
+    "image_id": "Image1",
+    "decode_ms": 8.991923001303803,
+    "inference_postprocess_ms": 43.85643000205164,
+    "total_ms": 52.84835300335544,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9168,
+        "bbox": [
+          659.21,
+          243.83,
+          936.35,
+          567.98
+        ]
+      }
+    ],
+    "ram_available": 5306327040,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 17,
+    "image_id": "Image2",
+    "decode_ms": 2.29657199815847,
+    "inference_postprocess_ms": 42.00287399726221,
+    "total_ms": 44.29944599542068,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9594,
+        "bbox": [
+          197.61,
+          194.91,
+          373.49,
+          466.22
+        ]
+      },
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.5681,
+        "bbox": [
+          0.59,
+          301.12,
+          101.68,
+          466.58
+        ]
+      }
+    ],
+    "ram_available": 5304750080,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 18,
+    "image_id": "caballo3",
+    "decode_ms": 9.356530001241481,
+    "inference_postprocess_ms": 44.77288799898815,
+    "total_ms": 54.129418000229634,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9534,
+        "bbox": [
+          562.12,
+          287.22,
+          1001.61,
+          1043.12
+        ]
+      }
+    ],
+    "ram_available": 5307518976,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 19,
+    "image_id": "perro",
+    "decode_ms": 1.111717996536754,
+    "inference_postprocess_ms": 38.29501899963361,
+    "total_ms": 39.406736996170366,
+    "detections": [
+      {
+        "class_id": 16,
+        "object_class": "dog",
+        "confidence": 0.4033,
+        "bbox": [
+          166.36,
+          77.99,
+          391.87,
+          463.67
+        ]
+      }
+    ],
+    "ram_available": 5299224576,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 20,
+    "image_id": "vaca",
+    "decode_ms": 1.2214739981573075,
+    "inference_postprocess_ms": 35.13189200020861,
+    "total_ms": 36.353365998365916,
+    "detections": [
+      {
+        "class_id": 19,
+        "object_class": "cow",
+        "confidence": 0.8236,
+        "bbox": [
+          195.42,
+          196.75,
+          549.64,
+          346.72
+        ]
+      }
+    ],
+    "ram_available": 5299224576,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 21,
+    "image_id": "capture",
+    "decode_ms": 0.7714250023127533,
+    "inference_postprocess_ms": 35.01906900055474,
+    "total_ms": 35.79049400286749,
+    "detections": [],
+    "ram_available": 5299224576,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 22,
+    "image_id": "Hairz",
+    "decode_ms": 0.5099320005683694,
+    "inference_postprocess_ms": 34.83115400013048,
+    "total_ms": 35.34108600069885,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.8943,
+        "bbox": [
+          52.53,
+          5.12,
+          303.75,
+          236.48
+        ]
+      }
+    ],
+    "ram_available": 5298970624,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 23,
+    "image_id": "Image1",
+    "decode_ms": 8.639457999379374,
+    "inference_postprocess_ms": 42.1341309993295,
+    "total_ms": 50.773588998708874,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9168,
+        "bbox": [
+          659.21,
+          243.83,
+          936.35,
+          567.98
+        ]
+      }
+    ],
+    "ram_available": 5301686272,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 24,
+    "image_id": "Image2",
+    "decode_ms": 2.206041001045378,
+    "inference_postprocess_ms": 40.555282997956965,
+    "total_ms": 42.76132399900234,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9594,
+        "bbox": [
+          197.61,
+          194.91,
+          373.49,
+          466.22
+        ]
+      },
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.5681,
+        "bbox": [
+          0.59,
+          301.12,
+          101.68,
+          466.58
+        ]
+      }
+    ],
+    "ram_available": 5301907456,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 25,
+    "image_id": "caballo3",
+    "decode_ms": 9.339247000752948,
+    "inference_postprocess_ms": 46.33159900186001,
+    "total_ms": 55.67084600261296,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9534,
+        "bbox": [
+          562.12,
+          287.22,
+          1001.61,
+          1043.12
+        ]
+      }
+    ],
+    "ram_available": 5293002752,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 26,
+    "image_id": "perro",
+    "decode_ms": 1.1975590023212135,
+    "inference_postprocess_ms": 39.65195899945684,
+    "total_ms": 40.84951800177805,
+    "detections": [
+      {
+        "class_id": 16,
+        "object_class": "dog",
+        "confidence": 0.4033,
+        "bbox": [
+          166.36,
+          77.99,
+          391.87,
+          463.67
+        ]
+      }
+    ],
+    "ram_available": 5287231488,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 27,
+    "image_id": "vaca",
+    "decode_ms": 1.3120750008965842,
+    "inference_postprocess_ms": 34.51626099922578,
+    "total_ms": 35.82833600012236,
+    "detections": [
+      {
+        "class_id": 19,
+        "object_class": "cow",
+        "confidence": 0.8236,
+        "bbox": [
+          195.42,
+          196.75,
+          549.64,
+          346.72
+        ]
+      }
+    ],
+    "ram_available": 5286309888,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 28,
+    "image_id": "capture",
+    "decode_ms": 0.8196960006898735,
+    "inference_postprocess_ms": 34.12168599970755,
+    "total_ms": 34.941382000397425,
+    "detections": [],
+    "ram_available": 5286309888,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 29,
+    "image_id": "Hairz",
+    "decode_ms": 0.5958039982942864,
+    "inference_postprocess_ms": 34.516011000960134,
+    "total_ms": 35.11181499925442,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.8943,
+        "bbox": [
+          52.53,
+          5.12,
+          303.75,
+          236.48
+        ]
+      }
+    ],
+    "ram_available": 5286199296,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "cpu",
+    "n": 30,
+    "image_id": "Image1",
+    "decode_ms": 8.57360300142318,
+    "inference_postprocess_ms": 42.75392099953024,
+    "total_ms": 51.32752400095342,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9168,
+        "bbox": [
+          659.21,
+          243.83,
+          936.35,
+          567.98
+        ]
+      }
+    ],
+    "ram_available": 5292613632,
+    "vram_allocated": null,
+    "vram_reserved": null
+  },
+  {
+    "device": "gpu",
+    "n": 1,
+    "image_id": "Hairz",
+    "decode_ms": 0.49156800014316104,
+    "inference_postprocess_ms": 9.71852300062892,
+    "total_ms": 10.210091000772081,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.8944,
+        "bbox": [
+          52.53,
+          5.12,
+          303.76,
+          236.47
+        ]
+      }
+    ],
+    "ram_available": 4839669760,
+    "vram_allocated": 10561024,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 2,
+    "image_id": "Image1",
+    "decode_ms": 9.239938997779973,
+    "inference_postprocess_ms": 9.230802999809384,
+    "total_ms": 18.470741997589357,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9167,
+        "bbox": [
+          659.21,
+          243.82,
+          936.35,
+          567.99
+        ]
+      }
+    ],
+    "ram_available": 4831055872,
+    "vram_allocated": 10576384,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 3,
+    "image_id": "Image2",
+    "decode_ms": 1.6978819985524751,
+    "inference_postprocess_ms": 8.899748001567787,
+    "total_ms": 10.597630000120262,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9594,
+        "bbox": [
+          197.63,
+          194.92,
+          373.49,
+          466.22
+        ]
+      },
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.5683,
+        "bbox": [
+          0.59,
+          301.11,
+          101.69,
+          466.58
+        ]
+      }
+    ],
+    "ram_available": 4823871488,
+    "vram_allocated": 10570752,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 4,
+    "image_id": "caballo3",
+    "decode_ms": 8.431775000644848,
+    "inference_postprocess_ms": 9.572909002599772,
+    "total_ms": 18.00468400324462,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9536,
+        "bbox": [
+          562.12,
+          287.22,
+          1001.61,
+          1043.19
+        ]
+      }
+    ],
+    "ram_available": 4825227264,
+    "vram_allocated": 10580992,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 5,
+    "image_id": "perro",
+    "decode_ms": 0.9814820004976355,
+    "inference_postprocess_ms": 9.230882998963352,
+    "total_ms": 10.212364999460988,
+    "detections": [
+      {
+        "class_id": 16,
+        "object_class": "dog",
+        "confidence": 0.4,
+        "bbox": [
+          166.34,
+          77.99,
+          391.88,
+          463.68
+        ]
+      }
+    ],
+    "ram_available": 4828524544,
+    "vram_allocated": 10565632,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 6,
+    "image_id": "vaca",
+    "decode_ms": 1.085447998775635,
+    "inference_postprocess_ms": 8.552273000532296,
+    "total_ms": 9.63772099930793,
+    "detections": [
+      {
+        "class_id": 19,
+        "object_class": "cow",
+        "confidence": 0.823,
+        "bbox": [
+          195.42,
+          196.76,
+          549.65,
+          346.72
+        ]
+      }
+    ],
+    "ram_available": 4829581312,
+    "vram_allocated": 10561024,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 7,
+    "image_id": "capture",
+    "decode_ms": 0.6321229993773159,
+    "inference_postprocess_ms": 8.327018000272801,
+    "total_ms": 8.959140999650117,
+    "detections": [],
+    "ram_available": 4836818944,
+    "vram_allocated": 10560512,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 8,
+    "image_id": "Hairz",
+    "decode_ms": 0.48144800166483037,
+    "inference_postprocess_ms": 9.600991001207149,
+    "total_ms": 10.082439002871979,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.8944,
+        "bbox": [
+          52.53,
+          5.12,
+          303.76,
+          236.47
+        ]
+      }
+    ],
+    "ram_available": 4840833024,
+    "vram_allocated": 10561024,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 9,
+    "image_id": "Image1",
+    "decode_ms": 7.369422000920167,
+    "inference_postprocess_ms": 11.818414001027122,
+    "total_ms": 19.18783600194729,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9167,
+        "bbox": [
+          659.21,
+          243.82,
+          936.35,
+          567.99
+        ]
+      }
+    ],
+    "ram_available": 4842663936,
+    "vram_allocated": 10576384,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 10,
+    "image_id": "Image2",
+    "decode_ms": 1.671463000093354,
+    "inference_postprocess_ms": 9.759880002093269,
+    "total_ms": 11.431343002186622,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9594,
+        "bbox": [
+          197.63,
+          194.92,
+          373.49,
+          466.22
+        ]
+      },
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.5683,
+        "bbox": [
+          0.59,
+          301.11,
+          101.69,
+          466.58
+        ]
+      }
+    ],
+    "ram_available": 4842840064,
+    "vram_allocated": 10570752,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 11,
+    "image_id": "caballo3",
+    "decode_ms": 8.349591000296641,
+    "inference_postprocess_ms": 10.249974999169353,
+    "total_ms": 18.599565999465995,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9536,
+        "bbox": [
+          562.12,
+          287.22,
+          1001.61,
+          1043.19
+        ]
+      }
+    ],
+    "ram_available": 4843708416,
+    "vram_allocated": 10580992,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 12,
+    "image_id": "perro",
+    "decode_ms": 0.9207270013575908,
+    "inference_postprocess_ms": 12.935210997966351,
+    "total_ms": 13.855937999323942,
+    "detections": [
+      {
+        "class_id": 16,
+        "object_class": "dog",
+        "confidence": 0.4,
+        "bbox": [
+          166.34,
+          77.99,
+          391.88,
+          463.68
+        ]
+      }
+    ],
+    "ram_available": 4843708416,
+    "vram_allocated": 10565632,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 13,
+    "image_id": "vaca",
+    "decode_ms": 1.0883229988394305,
+    "inference_postprocess_ms": 9.684939999715425,
+    "total_ms": 10.773262998554856,
+    "detections": [
+      {
+        "class_id": 19,
+        "object_class": "cow",
+        "confidence": 0.823,
+        "bbox": [
+          195.42,
+          196.76,
+          549.65,
+          346.72
+        ]
+      }
+    ],
+    "ram_available": 4843450368,
+    "vram_allocated": 10561024,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 14,
+    "image_id": "capture",
+    "decode_ms": 0.6163530015328433,
+    "inference_postprocess_ms": 6.734864000463858,
+    "total_ms": 7.351217001996702,
+    "detections": [],
+    "ram_available": 4843450368,
+    "vram_allocated": 10560512,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 15,
+    "image_id": "Hairz",
+    "decode_ms": 0.45603000035043806,
+    "inference_postprocess_ms": 7.698050998442341,
+    "total_ms": 8.154080998792779,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.8944,
+        "bbox": [
+          52.53,
+          5.12,
+          303.76,
+          236.47
+        ]
+      }
+    ],
+    "ram_available": 4843450368,
+    "vram_allocated": 10561024,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 16,
+    "image_id": "Image1",
+    "decode_ms": 7.57539999904111,
+    "inference_postprocess_ms": 10.749086999567226,
+    "total_ms": 18.324486998608336,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9167,
+        "bbox": [
+          659.21,
+          243.82,
+          936.35,
+          567.99
+        ]
+      }
+    ],
+    "ram_available": 4843204608,
+    "vram_allocated": 10576384,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 17,
+    "image_id": "Image2",
+    "decode_ms": 1.648659999773372,
+    "inference_postprocess_ms": 8.595504998083925,
+    "total_ms": 10.244164997857297,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9594,
+        "bbox": [
+          197.63,
+          194.92,
+          373.49,
+          466.22
+        ]
+      },
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.5683,
+        "bbox": [
+          0.59,
+          301.11,
+          101.69,
+          466.58
+        ]
+      }
+    ],
+    "ram_available": 4843204608,
+    "vram_allocated": 10570752,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 18,
+    "image_id": "caballo3",
+    "decode_ms": 8.93429400093737,
+    "inference_postprocess_ms": 10.909089000051608,
+    "total_ms": 19.84338300098898,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9536,
+        "bbox": [
+          562.12,
+          287.22,
+          1001.61,
+          1043.19
+        ]
+      }
+    ],
+    "ram_available": 4842946560,
+    "vram_allocated": 10580992,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 19,
+    "image_id": "perro",
+    "decode_ms": 0.9242239975719713,
+    "inference_postprocess_ms": 8.31285099775414,
+    "total_ms": 9.237074995326111,
+    "detections": [
+      {
+        "class_id": 16,
+        "object_class": "dog",
+        "confidence": 0.4,
+        "bbox": [
+          166.34,
+          77.99,
+          391.88,
+          463.68
+        ]
+      }
+    ],
+    "ram_available": 4842946560,
+    "vram_allocated": 10565632,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 20,
+    "image_id": "vaca",
+    "decode_ms": 1.0588479999569245,
+    "inference_postprocess_ms": 7.479709998733597,
+    "total_ms": 8.538557998690521,
+    "detections": [
+      {
+        "class_id": 19,
+        "object_class": "cow",
+        "confidence": 0.823,
+        "bbox": [
+          195.42,
+          196.76,
+          549.65,
+          346.72
+        ]
+      }
+    ],
+    "ram_available": 4842946560,
+    "vram_allocated": 10561024,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 21,
+    "image_id": "capture",
+    "decode_ms": 0.5671599974448327,
+    "inference_postprocess_ms": 6.792292999307392,
+    "total_ms": 7.359452996752225,
+    "detections": [],
+    "ram_available": 4842946560,
+    "vram_allocated": 10560512,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 22,
+    "image_id": "Hairz",
+    "decode_ms": 0.4668909969041124,
+    "inference_postprocess_ms": 7.9900529999576975,
+    "total_ms": 8.45694399686181,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.8944,
+        "bbox": [
+          52.53,
+          5.12,
+          303.76,
+          236.47
+        ]
+      }
+    ],
+    "ram_available": 4842946560,
+    "vram_allocated": 10561024,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 23,
+    "image_id": "Image1",
+    "decode_ms": 8.126570002787048,
+    "inference_postprocess_ms": 9.268664001865545,
+    "total_ms": 17.395234004652593,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9167,
+        "bbox": [
+          659.21,
+          243.82,
+          936.35,
+          567.99
+        ]
+      }
+    ],
+    "ram_available": 4842946560,
+    "vram_allocated": 10576384,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 24,
+    "image_id": "Image2",
+    "decode_ms": 1.6356859996449202,
+    "inference_postprocess_ms": 8.26417899952503,
+    "total_ms": 9.89986499916995,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9594,
+        "bbox": [
+          197.63,
+          194.92,
+          373.49,
+          466.22
+        ]
+      },
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.5683,
+        "bbox": [
+          0.59,
+          301.11,
+          101.69,
+          466.58
+        ]
+      }
+    ],
+    "ram_available": 4842946560,
+    "vram_allocated": 10570752,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 25,
+    "image_id": "caballo3",
+    "decode_ms": 8.792586002527969,
+    "inference_postprocess_ms": 9.569311001541791,
+    "total_ms": 18.36189700406976,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9536,
+        "bbox": [
+          562.12,
+          287.22,
+          1001.61,
+          1043.19
+        ]
+      }
+    ],
+    "ram_available": 4842946560,
+    "vram_allocated": 10580992,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 26,
+    "image_id": "perro",
+    "decode_ms": 1.186297999083763,
+    "inference_postprocess_ms": 8.837731002131477,
+    "total_ms": 10.02402900121524,
+    "detections": [
+      {
+        "class_id": 16,
+        "object_class": "dog",
+        "confidence": 0.4,
+        "bbox": [
+          166.34,
+          77.99,
+          391.88,
+          463.68
+        ]
+      }
+    ],
+    "ram_available": 4842946560,
+    "vram_allocated": 10565632,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 27,
+    "image_id": "vaca",
+    "decode_ms": 1.0640979999152478,
+    "inference_postprocess_ms": 7.89715700011584,
+    "total_ms": 8.961255000031088,
+    "detections": [
+      {
+        "class_id": 19,
+        "object_class": "cow",
+        "confidence": 0.823,
+        "bbox": [
+          195.42,
+          196.76,
+          549.65,
+          346.72
+        ]
+      }
+    ],
+    "ram_available": 4842946560,
+    "vram_allocated": 10561024,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 28,
+    "image_id": "capture",
+    "decode_ms": 0.5799040009151213,
+    "inference_postprocess_ms": 6.575103998329723,
+    "total_ms": 7.1550079992448445,
+    "detections": [],
+    "ram_available": 4842946560,
+    "vram_allocated": 10560512,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 29,
+    "image_id": "Hairz",
+    "decode_ms": 0.4496080000535585,
+    "inference_postprocess_ms": 8.173889000318013,
+    "total_ms": 8.623497000371572,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.8944,
+        "bbox": [
+          52.53,
+          5.12,
+          303.76,
+          236.47
+        ]
+      }
+    ],
+    "ram_available": 4842946560,
+    "vram_allocated": 10561024,
+    "vram_reserved": 73400320
+  },
+  {
+    "device": "gpu",
+    "n": 30,
+    "image_id": "Image1",
+    "decode_ms": 8.449820001260377,
+    "inference_postprocess_ms": 9.648110000853194,
+    "total_ms": 18.09793000211357,
+    "detections": [
+      {
+        "class_id": 17,
+        "object_class": "horse",
+        "confidence": 0.9167,
+        "bbox": [
+          659.21,
+          243.82,
+          936.35,
+          567.99
+        ]
+      }
+    ],
+    "ram_available": 4842688512,
+    "vram_allocated": 10576384,
+    "vram_reserved": 73400320
+  }
+]

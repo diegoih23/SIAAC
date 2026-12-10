@@ -1,0 +1,62 @@
+[
+  {
+    "n": 1,
+    "received": 11509,
+    "content_length": 11509,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "frame_id_header": "X-Frame-Age-Ms:",
+    "complete": true
+  },
+  {
+    "n": 2,
+    "received": 10855,
+    "content_length": 10855,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "frame_id_header": "X-Frame-Age-Ms:",
+    "complete": true
+  },
+  {
+    "n": 3,
+    "received": 12303,
+    "content_length": 12303,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "frame_id_header": "X-Frame-Age-Ms:",
+    "complete": true
+  },
+  {
+    "n": 4,
+    "received": 11884,
+    "content_length": 11884,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "frame_id_header": "X-Frame-Age-Ms:",
+    "complete": true
+  },
+  {
+    "n": 5,
+    "received": 23573,
+    "content_length": 23573,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "frame_id_header": "X-Frame-Age-Ms:",
+    "complete": true
+  }
+]

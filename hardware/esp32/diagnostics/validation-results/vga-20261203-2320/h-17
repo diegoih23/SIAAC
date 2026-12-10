@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Content-Type: image/jpeg
+Cache-Control: no-store
+X-Frame-ID: 880
+X-Frame-Age-Ms: 59
+Content-Length: 21770
+Connection: close
+

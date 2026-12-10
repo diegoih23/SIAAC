@@ -26,6 +26,7 @@ from .serializers import (
     DetectionIngestSerializer,
     DeviceSerializer,
 )
+from apps.monitoreo.services import broadcast_global, probe_device_status
 
 
 class DeviceViewSet(viewsets.ModelViewSet):
@@ -44,6 +45,25 @@ class DeviceViewSet(viewsets.ModelViewSet):
         device.firmware_version = request.data.get("firmware_version", device.firmware_version)
         device.save(update_fields=["status", "last_seen", "ip_address", "firmware_version", "updated_at"])
         return Response(DeviceSerializer(device).data)
+
+    @action(detail=True, methods=["get"], url_path="hardware-status")
+    def hardware_status(self, request, pk=None):
+        """Consulta /status del hardware usando únicamente su IP registrada."""
+        device = self.get_object()
+        result = probe_device_status(device)
+        if result["ok"]:
+            device.status = Device.Status.ONLINE
+            device.last_seen = timezone.now()
+            device.metadata = {**device.metadata, "hardware_status": result["data"]}
+            device.save(update_fields=["status", "last_seen", "metadata", "updated_at"])
+            broadcast_global("device.status", DeviceSerializer(device).data)
+            result["device"] = DeviceSerializer(device).data
+            return Response(result)
+        device.status = Device.Status.OFFLINE
+        device.save(update_fields=["status", "updated_at"])
+        broadcast_global("device.status", DeviceSerializer(device).data)
+        result["device"] = DeviceSerializer(device).data
+        return Response(result, status=status.HTTP_503_SERVICE_UNAVAILABLE)
 
 
 class AIModelViewSet(viewsets.ModelViewSet):

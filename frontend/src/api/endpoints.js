@@ -27,6 +27,10 @@ export const endpoints = {
     readings: "/monitoring/readings/",
     latest: "/monitoring/readings/latest/",
     ingest: "/monitoring/readings/ingest/",
+    cameraConsumer: (id) => `/monitoring/devices/${id}/camera/consumers/`,
+    cameraSession: (id, consumerId) => `/monitoring/devices/${id}/camera/consumers/${consumerId}/`,
+    cameraStatus: (id) => `/monitoring/devices/${id}/camera/status/`,
+    cameraFrame: (id) => `/monitoring/devices/${id}/camera/frame/`,
   },
   reports: {
     reports: "/reports/",
@@ -44,6 +48,7 @@ export const endpoints = {
   },
   detection: {
     devices: "/detection/devices/",
+    hardwareStatus: (id) => `/detection/devices/${id}/hardware-status/`,
     models: "/detection/models/",
     events: "/detection/events/",
     analyze: "/detection/events/analyze/",

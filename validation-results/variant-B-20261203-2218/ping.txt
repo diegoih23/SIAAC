@@ -1,0 +1,35 @@
+PING 192.168.1.27 (192.168.1.27) 56(84) bytes de datos.
+64 bytes desde 192.168.1.27: icmp_seq=1 ttl=64 tiempo=17.3 ms
+64 bytes desde 192.168.1.27: icmp_seq=2 ttl=64 tiempo=21.2 ms
+64 bytes desde 192.168.1.27: icmp_seq=3 ttl=64 tiempo=147 ms
+64 bytes desde 192.168.1.27: icmp_seq=4 ttl=64 tiempo=14.9 ms
+64 bytes desde 192.168.1.27: icmp_seq=5 ttl=64 tiempo=6.63 ms
+64 bytes desde 192.168.1.27: icmp_seq=6 ttl=64 tiempo=113 ms
+64 bytes desde 192.168.1.27: icmp_seq=7 ttl=64 tiempo=5.38 ms
+64 bytes desde 192.168.1.27: icmp_seq=8 ttl=64 tiempo=56.9 ms
+64 bytes desde 192.168.1.27: icmp_seq=9 ttl=64 tiempo=13.5 ms
+64 bytes desde 192.168.1.27: icmp_seq=10 ttl=64 tiempo=10.2 ms
+64 bytes desde 192.168.1.27: icmp_seq=11 ttl=64 tiempo=9.77 ms
+64 bytes desde 192.168.1.27: icmp_seq=12 ttl=64 tiempo=46.4 ms
+64 bytes desde 192.168.1.27: icmp_seq=13 ttl=64 tiempo=5.17 ms
+64 bytes desde 192.168.1.27: icmp_seq=14 ttl=64 tiempo=92.9 ms
+64 bytes desde 192.168.1.27: icmp_seq=15 ttl=64 tiempo=115 ms
+64 bytes desde 192.168.1.27: icmp_seq=16 ttl=64 tiempo=10.6 ms
+64 bytes desde 192.168.1.27: icmp_seq=17 ttl=64 tiempo=5.87 ms
+64 bytes desde 192.168.1.27: icmp_seq=18 ttl=64 tiempo=12.7 ms
+64 bytes desde 192.168.1.27: icmp_seq=19 ttl=64 tiempo=7.70 ms
+64 bytes desde 192.168.1.27: icmp_seq=20 ttl=64 tiempo=23.3 ms
+64 bytes desde 192.168.1.27: icmp_seq=21 ttl=64 tiempo=28.3 ms
+64 bytes desde 192.168.1.27: icmp_seq=22 ttl=64 tiempo=69.4 ms
+64 bytes desde 192.168.1.27: icmp_seq=23 ttl=64 tiempo=12.0 ms
+64 bytes desde 192.168.1.27: icmp_seq=24 ttl=64 tiempo=116 ms
+64 bytes desde 192.168.1.27: icmp_seq=25 ttl=64 tiempo=8.72 ms
+64 bytes desde 192.168.1.27: icmp_seq=26 ttl=64 tiempo=58.6 ms
+64 bytes desde 192.168.1.27: icmp_seq=27 ttl=64 tiempo=9.03 ms
+64 bytes desde 192.168.1.27: icmp_seq=28 ttl=64 tiempo=9.97 ms
+64 bytes desde 192.168.1.27: icmp_seq=29 ttl=64 tiempo=127 ms
+64 bytes desde 192.168.1.27: icmp_seq=30 ttl=64 tiempo=11.0 ms
+
+--- 192.168.1.27 estadísticas ping ---
+30 paquetes transmitidos, 30 recibidos, 0% packet loss, time 29031ms
+rtt min/avg/max/mdev = 5.169/39.518/146.706/43.321 ms

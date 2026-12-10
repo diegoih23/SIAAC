@@ -12,6 +12,8 @@ from apps.nucleo.permissions import IsAdminOrReadOnly
 from .models import Camera, SensorReading
 from .serializers import CameraSerializer, SensorReadingSerializer
 from .services import broadcast_to_zone
+from .camera_acquisition import default_manager
+from apps.deteccion.models import Device
 
 
 class CameraViewSet(viewsets.ModelViewSet):
@@ -64,3 +66,74 @@ class SensorIngestView(APIView):
         reading = serializer.save(recorded_at=serializer.validated_data.get("recorded_at") or timezone.now())
         broadcast_to_zone(reading.zone_id, "sensor.reading", SensorReadingSerializer(reading).data)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+
+def _camera_device(pk):
+    return Device.objects.select_related("zone").get(pk=pk, device_type=Device.Type.ESP32)
+
+
+class CameraConsumerView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, device_id):
+        try:
+            device = _camera_device(device_id)
+        except Device.DoesNotExist:
+            return Response({"detail": "Dispositivo no encontrado."}, status=404)
+        consumer = default_manager.create_consumer(device, request.user)
+        from django.utils import timezone
+        return Response({
+            "consumer_id": consumer.consumer_id,
+            "device_id": consumer.device_id,
+            "created_at": timezone.now().isoformat(),
+            "expires_in": default_manager.ttl,
+        }, status=201)
+
+    def patch(self, request, device_id, consumer_id):
+        consumer = default_manager.renew_consumer(device_id, consumer_id, request.user)
+        if not consumer:
+            return Response({"detail": "Sesión no encontrada o no pertenece al usuario."}, status=404)
+        return Response({"consumer_id": consumer.consumer_id, "expires_in": default_manager.ttl})
+
+    def delete(self, request, device_id, consumer_id):
+        if not default_manager.remove_consumer(device_id, consumer_id, request.user):
+            return Response({"detail": "Sesión no encontrada o no pertenece al usuario."}, status=404)
+        return Response(status=204)
+
+
+class CameraStatusView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, device_id):
+        try:
+            device = _camera_device(device_id)
+        except Device.DoesNotExist:
+            return Response({"detail": "Dispositivo no encontrado."}, status=404)
+        result = default_manager.status(device.pk)
+        result["availability"] = device.status
+        return Response(result)
+
+
+class CameraFrameView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, device_id):
+        try:
+            _camera_device(device_id)
+        except Device.DoesNotExist:
+            return Response({"detail": "Dispositivo no encontrado."}, status=404)
+        frame = default_manager.store.get(device_id)
+        if not frame:
+            return Response({"detail": "No existe una imagen válida disponible."}, status=503)
+        from django.http import HttpResponse
+        response = HttpResponse(frame.data, content_type="image/jpeg")
+        response["Cache-Control"] = "no-store"
+        response["X-Device-ID"] = str(device_id)
+        response["X-Frame-ID"] = "" if frame.frame_id is None else str(frame.frame_id)
+        response["X-Frame-Age-Ms"] = "" if frame.frame_age_ms is None else str(frame.frame_age_ms)
+        response["X-Received-At"] = frame.received_at.isoformat()
+        age = frame.frame_age_ms
+        if age is not None:
+            age += int((timezone.now() - frame.received_at).total_seconds() * 1000)
+        response["X-Image-State"] = "STALE" if age is not None and age > default_manager.stale_after * 1000 else "FRESH"
+        return response

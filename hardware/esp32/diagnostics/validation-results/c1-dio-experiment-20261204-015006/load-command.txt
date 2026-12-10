@@ -1,0 +1,1 @@
+/home/juan/.platformio/packages/tool-esptool/esptool --chip esp32s3 --port /dev/ttyACM1 --baud 115200 write-flash --flash-mode dio --flash-freq 80m --flash-size 16MB 0x0000 c1/bootloader.bin 0x8000 c1/partitions.bin 0x10000 c1/firmware.bin

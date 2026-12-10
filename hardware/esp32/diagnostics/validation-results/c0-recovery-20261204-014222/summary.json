@@ -1,0 +1,8 @@
+{
+  "requests": 10,
+  "complete": 10,
+  "unique_frames": 10,
+  "latency_avg": 8.3477105,
+  "latency_median": 6.8596330000000005,
+  "latency_max": 14.823912
+}

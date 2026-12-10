@@ -1,0 +1,24 @@
+{
+  "python": "/home/juan/Procesos_SFTW/SIAAC/SIAAC/backend/.venv/bin/python",
+  "python_version": "3.15.2 (3.15.2-1.fc45.x86_64, Oct 26 2026, 00:00:00) [GCC 16.2.1 20260819 (Red Hat 16.2.1-2)]",
+  "torch": "2.15.0+cu132",
+  "cuda_version": "13.2",
+  "cuda_available": true,
+  "device_count": 1,
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "gpu_total_bytes": 3965452288,
+  "ram_available_start": 5535416320,
+  "weights": "/home/juan/Procesos_SFTW/SIAAC/SIAAC/backend/ml/yolo/weights/yolo11n.pt",
+  "weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "confidence": 0.35,
+  "classes": [
+    "bird",
+    "cow",
+    "sheep",
+    "dog",
+    "horse"
+  ],
+  "imgsz": "ultralytics default (not overridden)",
+  "iou": "ultralytics default (not overridden)",
+  "half": false
+}

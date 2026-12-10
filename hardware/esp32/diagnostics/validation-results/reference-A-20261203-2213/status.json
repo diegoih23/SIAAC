@@ -1,0 +1,1 @@
+{"chip":"ESP32-S3","flash_bytes":16777216,"psram_detected":true,"psram_bytes":8388608,"free_heap":225980,"mac":"84:FC:E6:5B:D2:70","ip":"192.168.1.27","rssi":-52,"gateway":"192.168.1.1","subnet":"255.255.255.0","wifi_failure":"ninguno","pir_warmed":true,"motion_count":0,"camera":"ready"}

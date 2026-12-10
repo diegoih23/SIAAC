@@ -1,0 +1,464 @@
+[
+  {
+    "n": 1,
+    "http": 200,
+    "total": 12.637616,
+    "connect": 1.054762,
+    "ttfb": 5.979683,
+    "received": 9578,
+    "content_length": 9578,
+    "frame_id": "3670",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 2,
+    "http": 200,
+    "total": 2.745076,
+    "connect": 0.33952,
+    "ttfb": 0.911537,
+    "received": 9685,
+    "content_length": 9685,
+    "frame_id": "3730",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 3,
+    "http": 200,
+    "total": 8.810011,
+    "connect": 0.108494,
+    "ttfb": 2.665874,
+    "received": 9511,
+    "content_length": 9511,
+    "frame_id": "3742",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 4,
+    "http": 200,
+    "total": 20.000841,
+    "connect": 0.296687,
+    "ttfb": 1.628365,
+    "received": 9216,
+    "content_length": 9634,
+    "frame_id": "3787",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": false
+  },
+  {
+    "n": 5,
+    "http": 0,
+    "total": 5.003194,
+    "connect": 0.0,
+    "ttfb": 5.003193,
+    "received": 0,
+    "content_length": null,
+    "frame_id": null,
+    "dimensions": null,
+    "jpeg": false,
+    "complete": false
+  },
+  {
+    "n": 6,
+    "http": 0,
+    "total": 5.002725,
+    "connect": 0.0,
+    "ttfb": 5.00272,
+    "received": 0,
+    "content_length": null,
+    "frame_id": null,
+    "dimensions": null,
+    "jpeg": false,
+    "complete": false
+  },
+  {
+    "n": 7,
+    "http": 0,
+    "total": 5.002753,
+    "connect": 0.0,
+    "ttfb": 5.002752,
+    "received": 0,
+    "content_length": null,
+    "frame_id": null,
+    "dimensions": null,
+    "jpeg": false,
+    "complete": false
+  },
+  {
+    "n": 8,
+    "http": 0,
+    "total": 5.00179,
+    "connect": 0.0,
+    "ttfb": 5.001788,
+    "received": 0,
+    "content_length": null,
+    "frame_id": null,
+    "dimensions": null,
+    "jpeg": false,
+    "complete": false
+  },
+  {
+    "n": 9,
+    "http": 0,
+    "total": 5.002594,
+    "connect": 0.0,
+    "ttfb": 5.002593,
+    "received": 0,
+    "content_length": null,
+    "frame_id": null,
+    "dimensions": null,
+    "jpeg": false,
+    "complete": false
+  },
+  {
+    "n": 10,
+    "http": 200,
+    "total": 15.340758,
+    "connect": 4.577876,
+    "ttfb": 6.124307,
+    "received": 9431,
+    "content_length": 9431,
+    "frame_id": "4034",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 11,
+    "http": 200,
+    "total": 20.001323,
+    "connect": 2.039124,
+    "ttfb": 6.647117,
+    "received": 0,
+    "content_length": 9550,
+    "frame_id": "4098",
+    "dimensions": null,
+    "jpeg": false,
+    "complete": false
+  },
+  {
+    "n": 12,
+    "http": 200,
+    "total": 10.396034,
+    "connect": 1.382967,
+    "ttfb": 2.817068,
+    "received": 9400,
+    "content_length": 9400,
+    "frame_id": "4195",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 13,
+    "http": 200,
+    "total": 3.759922,
+    "connect": 0.17486,
+    "ttfb": 0.584793,
+    "received": 9336,
+    "content_length": 9336,
+    "frame_id": "4241",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 14,
+    "http": 200,
+    "total": 6.739218,
+    "connect": 1.2198,
+    "ttfb": 2.141562,
+    "received": 9431,
+    "content_length": 9431,
+    "frame_id": "4265",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 15,
+    "http": 200,
+    "total": 2.451855,
+    "connect": 0.813589,
+    "ttfb": 0.915696,
+    "received": 9276,
+    "content_length": 9276,
+    "frame_id": "4297",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 16,
+    "http": 200,
+    "total": 2.751488,
+    "connect": 0.526979,
+    "ttfb": 0.795326,
+    "received": 9288,
+    "content_length": 9288,
+    "frame_id": "4308",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 17,
+    "http": 200,
+    "total": 5.82663,
+    "connect": 0.399732,
+    "ttfb": 0.953692,
+    "received": 9345,
+    "content_length": 9345,
+    "frame_id": "4321",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 18,
+    "http": 200,
+    "total": 16.369724,
+    "connect": 0.497502,
+    "ttfb": 9.303909,
+    "received": 9320,
+    "content_length": 9320,
+    "frame_id": "4350",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 19,
+    "http": 200,
+    "total": 20.000715,
+    "connect": 0.912878,
+    "ttfb": 1.117746,
+    "received": 7168,
+    "content_length": 9501,
+    "frame_id": "4434",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": false
+  },
+  {
+    "n": 20,
+    "http": 200,
+    "total": 7.209113,
+    "connect": 0.974314,
+    "ttfb": 4.762898,
+    "received": 9376,
+    "content_length": 9376,
+    "frame_id": "4535",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 21,
+    "http": 200,
+    "total": 2.155233,
+    "connect": 0.106165,
+    "ttfb": 0.120958,
+    "received": 9270,
+    "content_length": 9270,
+    "frame_id": "4566",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 22,
+    "http": 200,
+    "total": 1.115259,
+    "connect": 0.093325,
+    "ttfb": 0.182599,
+    "received": 9073,
+    "content_length": 9073,
+    "frame_id": "4577",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 23,
+    "http": 200,
+    "total": 0.912969,
+    "connect": 0.103601,
+    "ttfb": 0.195792,
+    "received": 9186,
+    "content_length": 9186,
+    "frame_id": "4583",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 24,
+    "http": 200,
+    "total": 0.912707,
+    "connect": 0.027535,
+    "ttfb": 0.09468,
+    "received": 9175,
+    "content_length": 9175,
+    "frame_id": "4587",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 25,
+    "http": 200,
+    "total": 7.077525,
+    "connect": 0.196584,
+    "ttfb": 0.606173,
+    "received": 9315,
+    "content_length": 9315,
+    "frame_id": "4593",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 26,
+    "http": 200,
+    "total": 11.753656,
+    "connect": 0.164041,
+    "ttfb": 0.584107,
+    "received": 9282,
+    "content_length": 9282,
+    "frame_id": "4628",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 27,
+    "http": 200,
+    "total": 5.937256,
+    "connect": 0.091933,
+    "ttfb": 3.363249,
+    "received": 20152,
+    "content_length": 20152,
+    "frame_id": "4686",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 28,
+    "http": 200,
+    "total": 9.295026,
+    "connect": 0.181997,
+    "ttfb": 0.385909,
+    "received": 30917,
+    "content_length": 30917,
+    "frame_id": "4716",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 29,
+    "http": 200,
+    "total": 0.759491,
+    "connect": 0.194314,
+    "ttfb": 0.298494,
+    "received": 9185,
+    "content_length": 9185,
+    "frame_id": "4763",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 30,
+    "http": 200,
+    "total": 1.577727,
+    "connect": 0.34817,
+    "ttfb": 1.065503,
+    "received": 9092,
+    "content_length": 9092,
+    "frame_id": "4768",
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  }
+]

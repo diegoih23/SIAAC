@@ -15,18 +15,24 @@ export function FeedbackMessage({ text, kind = "error" }) {
 
 export function FeedbackProvider({ children }) {
   const [message, setMessage] = useState(null);
+  const [closing, setClosing] = useState(false);
   const [question, setQuestion] = useState("");
   const dialog = useRef(null);
   const answer = useRef(null);
   const notify = useCallback((text, kind = "success") => {
     const next = { text, kind };
+    setClosing(false);
     setMessage(next);
     return () => setMessage((current) => current === next ? null : current);
   }, []);
   useEffect(() => {
-    if (!message || message.kind === "error") return;
-    const timer = setTimeout(() => setMessage(null), 6500);
-    return () => clearTimeout(timer);
+    if (!message) return undefined;
+    const fadeTimer = setTimeout(() => setClosing(true), 4500);
+    const removeTimer = setTimeout(() => setMessage(null), 5000);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
+    };
   }, [message]);
   useEffect(() => () => answer.current?.(false), []);
 
@@ -59,7 +65,7 @@ export function FeedbackProvider({ children }) {
         <p id="owl-detail">{question}</p>
         <form method="dialog"><button className="btn btn-ghost" value="no" autoFocus>Cancelar</button><button className="btn btn-primary" value="yes">Confirmar</button></form>
       </dialog>
-      {message && <div className="owl-notice" data-kind={message.kind}>
+      {message && <div className={`owl-notice${closing ? " is-closing" : ""}`} data-kind={message.kind}>
         <span className={`owl-face ${["error","warning"].includes(message.kind) ? "attentive" : ""}`} aria-hidden="true" />
         <div role={message.kind === "error" ? "alert" : "status"}><strong>{headings[message.kind]}</strong><p>{message.text}</p></div>
         <button aria-label="Cerrar mensaje" onClick={() => setMessage(null)}>×</button>

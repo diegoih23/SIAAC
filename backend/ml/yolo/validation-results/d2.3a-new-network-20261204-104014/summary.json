@@ -1,0 +1,13 @@
+{
+  "device_id": 5,
+  "ip": "10.20.136.74",
+  "same_hardware_as_id_4": true,
+  "direct_capture_total": 30,
+  "direct_capture_complete": 30,
+  "frame_identity_available": false,
+  "frame_age_available": false,
+  "django_305s_reference": "not_run",
+  "yolo": "stopped",
+  "code_modified": false,
+  "firmware_modified": false
+}

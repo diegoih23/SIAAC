@@ -1,0 +1,35 @@
+PING 192.168.1.27 (192.168.1.27) 56(84) bytes de datos.
+64 bytes desde 192.168.1.27: icmp_seq=1 ttl=64 tiempo=140 ms
+64 bytes desde 192.168.1.27: icmp_seq=2 ttl=64 tiempo=171 ms
+64 bytes desde 192.168.1.27: icmp_seq=3 ttl=64 tiempo=7.54 ms
+64 bytes desde 192.168.1.27: icmp_seq=4 ttl=64 tiempo=211 ms
+64 bytes desde 192.168.1.27: icmp_seq=5 ttl=64 tiempo=111 ms
+64 bytes desde 192.168.1.27: icmp_seq=6 ttl=64 tiempo=261 ms
+64 bytes desde 192.168.1.27: icmp_seq=7 ttl=64 tiempo=176 ms
+64 bytes desde 192.168.1.27: icmp_seq=8 ttl=64 tiempo=267 ms
+64 bytes desde 192.168.1.27: icmp_seq=9 ttl=64 tiempo=185 ms
+64 bytes desde 192.168.1.27: icmp_seq=10 ttl=64 tiempo=209 ms
+64 bytes desde 192.168.1.27: icmp_seq=11 ttl=64 tiempo=133 ms
+64 bytes desde 192.168.1.27: icmp_seq=12 ttl=64 tiempo=154 ms
+64 bytes desde 192.168.1.27: icmp_seq=13 ttl=64 tiempo=178 ms
+64 bytes desde 192.168.1.27: icmp_seq=14 ttl=64 tiempo=203 ms
+64 bytes desde 192.168.1.27: icmp_seq=15 ttl=64 tiempo=125 ms
+64 bytes desde 192.168.1.27: icmp_seq=16 ttl=64 tiempo=147 ms
+64 bytes desde 192.168.1.27: icmp_seq=17 ttl=64 tiempo=136 ms
+64 bytes desde 192.168.1.27: icmp_seq=18 ttl=64 tiempo=195 ms
+64 bytes desde 192.168.1.27: icmp_seq=19 ttl=64 tiempo=130 ms
+64 bytes desde 192.168.1.27: icmp_seq=20 ttl=64 tiempo=141 ms
+64 bytes desde 192.168.1.27: icmp_seq=21 ttl=64 tiempo=164 ms
+64 bytes desde 192.168.1.27: icmp_seq=22 ttl=64 tiempo=186 ms
+64 bytes desde 192.168.1.27: icmp_seq=23 ttl=64 tiempo=211 ms
+64 bytes desde 192.168.1.27: icmp_seq=24 ttl=64 tiempo=132 ms
+64 bytes desde 192.168.1.27: icmp_seq=25 ttl=64 tiempo=156 ms
+64 bytes desde 192.168.1.27: icmp_seq=26 ttl=64 tiempo=180 ms
+64 bytes desde 192.168.1.27: icmp_seq=27 ttl=64 tiempo=205 ms
+64 bytes desde 192.168.1.27: icmp_seq=28 ttl=64 tiempo=126 ms
+64 bytes desde 192.168.1.27: icmp_seq=29 ttl=64 tiempo=150 ms
+64 bytes desde 192.168.1.27: icmp_seq=30 ttl=64 tiempo=173 ms
+
+--- 192.168.1.27 estadísticas ping ---
+30 paquetes transmitidos, 30 recibidos, 0% packet loss, time 29004ms
+rtt min/avg/max/mdev = 7.544/165.498/267.472/47.636 ms

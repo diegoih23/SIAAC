@@ -1,0 +1,6 @@
+Direct ESP32 /capture response contains empty X-Frame-ID and X-Frame-Age-Ms headers.
+CameraAcquisitionManager parses empty values as None.
+CameraFrameView emits empty Django headers when StoredFrame values are None.
+React then displays em dash for absent values.
+Root cause is at the ESP32 HTTP source response, not CORS, Axios, Django serialization, or React rendering.
+No source code was modified during this validation.

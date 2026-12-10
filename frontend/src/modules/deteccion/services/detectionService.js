@@ -14,6 +14,7 @@ const detectionService = {
   listDevices: (params) => api.get(endpoints.detection.devices, { params }),
   createDevice: (payload) => api.post(endpoints.detection.devices, payload),
   heartbeat: (id, payload) => api.post(`${endpoints.detection.devices}${id}/heartbeat/`, payload),
+  hardwareStatus: (id) => api.get(endpoints.detection.hardwareStatus(id)),
   listModels: () => api.get(endpoints.detection.models),
 };
 

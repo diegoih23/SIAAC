@@ -1,0 +1,572 @@
+[
+  {
+    "n": 1,
+    "ts": "2026-12-04T10:51:06-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.010649,
+    "ttfb": 0.021962,
+    "total": 0.092219,
+    "expected": 9678,
+    "received": 9678,
+    "frame_id": "262",
+    "age_ms": "150",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 2,
+    "ts": "2026-12-04T10:51:06-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.007605,
+    "ttfb": 0.058828,
+    "total": 0.315031,
+    "expected": 9689,
+    "received": 9689,
+    "frame_id": "263",
+    "age_ms": "95",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 3,
+    "ts": "2026-12-04T10:51:06-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.081477,
+    "ttfb": 0.117731,
+    "total": 0.150965,
+    "expected": 9552,
+    "received": 9552,
+    "frame_id": "265",
+    "age_ms": "80",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 4,
+    "ts": "2026-12-04T10:51:06-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.115167,
+    "ttfb": 0.13696,
+    "total": 0.160956,
+    "expected": 9558,
+    "received": 9558,
+    "frame_id": "266",
+    "age_ms": "78",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 5,
+    "ts": "2026-12-04T10:51:07-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.005874,
+    "ttfb": 0.036571,
+    "total": 0.162862,
+    "expected": 9558,
+    "received": 9558,
+    "frame_id": "266",
+    "age_ms": "144",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 6,
+    "ts": "2026-12-04T10:51:07-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.013448,
+    "ttfb": 0.029792,
+    "total": 0.080676,
+    "expected": 9546,
+    "received": 9546,
+    "frame_id": "267",
+    "age_ms": "141",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 7,
+    "ts": "2026-12-04T10:51:07-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.015824,
+    "ttfb": 0.033048,
+    "total": 1.184598,
+    "expected": 9561,
+    "received": 9561,
+    "frame_id": "268",
+    "age_ms": "38",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 8,
+    "ts": "2026-12-04T10:51:08-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.124371,
+    "ttfb": 0.132375,
+    "total": 0.298975,
+    "expected": 9722,
+    "received": 9722,
+    "frame_id": "274",
+    "age_ms": "152",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 9,
+    "ts": "2026-12-04T10:51:08-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.132743,
+    "ttfb": 0.163186,
+    "total": 0.30578,
+    "expected": 9717,
+    "received": 9717,
+    "frame_id": "276",
+    "age_ms": "80",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 10,
+    "ts": "2026-12-04T10:51:09-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.117337,
+    "ttfb": 0.143564,
+    "total": 0.302374,
+    "expected": 9678,
+    "received": 9678,
+    "frame_id": "277",
+    "age_ms": "193",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 11,
+    "ts": "2026-12-04T10:51:09-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.132547,
+    "ttfb": 0.147391,
+    "total": 0.489091,
+    "expected": 9624,
+    "received": 9624,
+    "frame_id": "279",
+    "age_ms": "129",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 12,
+    "ts": "2026-12-04T10:51:10-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.108016,
+    "ttfb": 0.135368,
+    "total": 0.415299,
+    "expected": 9731,
+    "received": 9731,
+    "frame_id": "282",
+    "age_ms": "24",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 13,
+    "ts": "2026-12-04T10:51:10-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.122768,
+    "ttfb": 0.27821,
+    "total": 0.313022,
+    "expected": 9661,
+    "received": 9661,
+    "frame_id": "284",
+    "age_ms": "91",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 14,
+    "ts": "2026-12-04T10:51:10-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.12762,
+    "ttfb": 0.261757,
+    "total": 0.478959,
+    "expected": 9590,
+    "received": 9590,
+    "frame_id": "286",
+    "age_ms": "3",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 15,
+    "ts": "2026-12-04T10:51:11-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.103671,
+    "ttfb": 0.122525,
+    "total": 0.410761,
+    "expected": 9641,
+    "received": 9641,
+    "frame_id": "288",
+    "age_ms": "82",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 16,
+    "ts": "2026-12-04T10:51:11-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.10348,
+    "ttfb": 0.119011,
+    "total": 0.240337,
+    "expected": 9607,
+    "received": 9607,
+    "frame_id": "290",
+    "age_ms": "108",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 17,
+    "ts": "2026-12-04T10:51:12-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.123534,
+    "ttfb": 0.132745,
+    "total": 0.235032,
+    "expected": 9597,
+    "received": 9597,
+    "frame_id": "291",
+    "age_ms": "193",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 18,
+    "ts": "2026-12-04T10:51:12-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.012109,
+    "ttfb": 0.079004,
+    "total": 0.122539,
+    "expected": 9590,
+    "received": 9590,
+    "frame_id": "292",
+    "age_ms": "133",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 19,
+    "ts": "2026-12-04T10:51:12-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.013768,
+    "ttfb": 0.024047,
+    "total": 0.148218,
+    "expected": 9590,
+    "received": 9590,
+    "frame_id": "293",
+    "age_ms": "80",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 20,
+    "ts": "2026-12-04T10:51:12-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.078271,
+    "ttfb": 0.181171,
+    "total": 0.281727,
+    "expected": 9499,
+    "received": 9499,
+    "frame_id": "294",
+    "age_ms": "112",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 21,
+    "ts": "2026-12-04T10:51:12-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.02034,
+    "ttfb": 0.085274,
+    "total": 0.391626,
+    "expected": 9555,
+    "received": 9555,
+    "frame_id": "295",
+    "age_ms": "149",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 22,
+    "ts": "2026-12-04T10:51:13-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.080146,
+    "ttfb": 0.17985,
+    "total": 0.286268,
+    "expected": 9611,
+    "received": 9611,
+    "frame_id": "298",
+    "age_ms": "37",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 23,
+    "ts": "2026-12-04T10:51:13-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.082857,
+    "ttfb": 0.18127,
+    "total": 0.225781,
+    "expected": 9615,
+    "received": 9615,
+    "frame_id": "299",
+    "age_ms": "147",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 24,
+    "ts": "2026-12-04T10:51:13-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.009951,
+    "ttfb": 0.024288,
+    "total": 0.161408,
+    "expected": 9599,
+    "received": 9599,
+    "frame_id": "300",
+    "age_ms": "103",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 25,
+    "ts": "2026-12-04T10:51:14-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.007774,
+    "ttfb": 0.018962,
+    "total": 0.170531,
+    "expected": 9571,
+    "received": 9571,
+    "frame_id": "301",
+    "age_ms": "79",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 26,
+    "ts": "2026-12-04T10:51:14-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.028267,
+    "ttfb": 0.047249,
+    "total": 0.120129,
+    "expected": 9183,
+    "received": 9183,
+    "frame_id": "302",
+    "age_ms": "93",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 27,
+    "ts": "2026-12-04T10:51:14-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.017439,
+    "ttfb": 0.157248,
+    "total": 0.360803,
+    "expected": 9470,
+    "received": 9470,
+    "frame_id": "303",
+    "age_ms": "10",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 28,
+    "ts": "2026-12-04T10:51:14-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.012437,
+    "ttfb": 0.041555,
+    "total": 0.101849,
+    "expected": 9474,
+    "received": 9474,
+    "frame_id": "304",
+    "age_ms": "181",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 29,
+    "ts": "2026-12-04T10:51:14-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.076592,
+    "ttfb": 0.184443,
+    "total": 0.316453,
+    "expected": 9506,
+    "received": 9506,
+    "frame_id": "305",
+    "age_ms": "166",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 30,
+    "ts": "2026-12-04T10:51:15-05:00",
+    "exit": 0,
+    "http": 200,
+    "connect": 0.054502,
+    "ttfb": 0.082971,
+    "total": 0.118981,
+    "expected": 9478,
+    "received": 9478,
+    "frame_id": "307",
+    "age_ms": "83",
+    "dims": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  }
+]

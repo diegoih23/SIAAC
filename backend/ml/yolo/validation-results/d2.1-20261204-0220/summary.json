@@ -1,0 +1,27 @@
+[
+  {
+    "device": "cuda:0",
+    "model_load_ms": 105.54075999971246,
+    "warmup_count": 5,
+    "measured_count": 30,
+    "total_ms": {
+      "avg": 12.20169456670798,
+      "median": 10.211228000116535,
+      "p95": 19.18783600194729,
+      "max": 19.84338300098898
+    },
+    "inference_ms": {
+      "avg": 9.035907200086513,
+      "median": 9.065275500688585,
+      "p95": 11.818414001027122,
+      "max": 12.935210997966351
+    },
+    "fps_total": 81.95582953932276,
+    "fps_inference": 110.66957394055858,
+    "detections_total": 30,
+    "images_with_detections": 26,
+    "ram_available_min": 4823871488,
+    "vram_allocated_max": 10580992,
+    "vram_reserved_max": 73400320
+  }
+]

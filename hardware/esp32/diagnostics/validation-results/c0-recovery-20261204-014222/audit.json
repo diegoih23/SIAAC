@@ -1,0 +1,172 @@
+[
+  {
+    "n": 1,
+    "http": 200,
+    "total": 6.557807,
+    "connect": 0.295372,
+    "ttfb": 0.397751,
+    "received": 14471,
+    "content_length": 14471,
+    "frame_id": "384",
+    "frame_age_ms": 183,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 2,
+    "http": 200,
+    "total": 14.823912,
+    "connect": 0.180883,
+    "ttfb": 0.385441,
+    "received": 30316,
+    "content_length": 30316,
+    "frame_id": "417",
+    "frame_age_ms": 32,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 3,
+    "http": 200,
+    "total": 6.03389,
+    "connect": 0.185863,
+    "ttfb": 0.402317,
+    "received": 14928,
+    "content_length": 14928,
+    "frame_id": "491",
+    "frame_age_ms": 73,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 4,
+    "http": 200,
+    "total": 9.924288,
+    "connect": 0.196842,
+    "ttfb": 0.288393,
+    "received": 29288,
+    "content_length": 29288,
+    "frame_id": "521",
+    "frame_age_ms": 123,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 5,
+    "http": 200,
+    "total": 7.161459,
+    "connect": 1.42532,
+    "ttfb": 1.629902,
+    "received": 12455,
+    "content_length": 12455,
+    "frame_id": "577",
+    "frame_age_ms": 86,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 6,
+    "http": 200,
+    "total": 14.018792,
+    "connect": 0.195507,
+    "ttfb": 0.399516,
+    "received": 13996,
+    "content_length": 13996,
+    "frame_id": "607",
+    "frame_age_ms": 29,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 7,
+    "http": 200,
+    "total": 4.293127,
+    "connect": 0.287785,
+    "ttfb": 0.614207,
+    "received": 14084,
+    "content_length": 14084,
+    "frame_id": "677",
+    "frame_age_ms": 148,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 8,
+    "http": 200,
+    "total": 5.315158,
+    "connect": 0.70678,
+    "ttfb": 0.911602,
+    "received": 28611,
+    "content_length": 28611,
+    "frame_id": "701",
+    "frame_age_ms": 67,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 9,
+    "http": 200,
+    "total": 9.504325,
+    "connect": 0.401321,
+    "ttfb": 0.415704,
+    "received": 28834,
+    "content_length": 28834,
+    "frame_id": "726",
+    "frame_age_ms": 89,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  },
+  {
+    "n": 10,
+    "http": 200,
+    "total": 5.844347,
+    "connect": 0.311708,
+    "ttfb": 0.718702,
+    "received": 13758,
+    "content_length": 13758,
+    "frame_id": "773",
+    "frame_age_ms": 113,
+    "dimensions": [
+      640,
+      480
+    ],
+    "jpeg": true,
+    "complete": true
+  }
+]

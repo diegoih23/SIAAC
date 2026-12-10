@@ -1,0 +1,1 @@
+Preservado del registro de carga C1 en la conversación de ejecución: esptool v5.4.0; /dev/ttyACM1; ESP32-S3; MAC 84:fc:e6:5b:d2:70; bootloader 0x0000 verificado; partitions 0x8000 verificado; firmware 0x10000 verificado; hard reset RTS; sin erase_flash.

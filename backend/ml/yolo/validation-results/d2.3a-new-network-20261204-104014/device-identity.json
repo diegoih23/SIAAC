@@ -1,0 +1,12 @@
+{
+  "device_id": 5,
+  "name": "unl",
+  "registered_ip": "10.20.136.74",
+  "historical_device_id": 4,
+  "historical_ip": "192.168.1.27",
+  "registered_mac_id_5": "84:FC:E6:5B:D2:70",
+  "registered_mac_id_4": "84:FC:E6:5B:D2:70",
+  "observed_mac": "84:FC:E6:5B:D2:70",
+  "same_physical_hardware": true,
+  "database_modified": false
+}

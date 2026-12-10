@@ -1,0 +1,65 @@
+[
+  {
+    "id": "Hairz",
+    "path": "/home/juan/Procesos_SFTW/SIAAC/SIAAC/backend/test_images/Hairz.jpg",
+    "sha256": "e005980e833ad61aa61f5bc801192890343f3e9830b5568cda100de5b9727da1",
+    "bytes": 41367,
+    "width": 330,
+    "height": 247,
+    "category": "existing_test_image"
+  },
+  {
+    "id": "Image1",
+    "path": "/home/juan/Procesos_SFTW/SIAAC/SIAAC/backend/test_images/Image1.jpg",
+    "sha256": "95f817d8d2b5533feeecdcbf5ba1fc851ef6c6d9dc06eca928a9168796f169ac",
+    "bytes": 293943,
+    "width": 937,
+    "height": 833,
+    "category": "existing_test_image"
+  },
+  {
+    "id": "Image2",
+    "path": "/home/juan/Procesos_SFTW/SIAAC/SIAAC/backend/test_images/Image2.jpg",
+    "sha256": "ac7f5e6dd7e98f0fd696aac904328c71c216be09a8303f47e44370b5f85f4204",
+    "bytes": 64894,
+    "width": 374,
+    "height": 467,
+    "category": "existing_test_image"
+  },
+  {
+    "id": "caballo3",
+    "path": "/home/juan/Procesos_SFTW/SIAAC/SIAAC/backend/test_images/caballo3.jpg",
+    "sha256": "fb41ca743511b29b9828fc42f213e9b5a278655eae0314ff309bf323e4f09088",
+    "bytes": 275915,
+    "width": 1002,
+    "height": 1111,
+    "category": "existing_test_image"
+  },
+  {
+    "id": "perro",
+    "path": "/home/juan/Procesos_SFTW/SIAAC/SIAAC/backend/test_images/perro.jpg",
+    "sha256": "f4f9c02ac43331ee807984d97a536ade2ae1c68e0daf0f48a4fe0597030f06bc",
+    "bytes": 55677,
+    "width": 639,
+    "height": 480,
+    "category": "existing_test_image"
+  },
+  {
+    "id": "vaca",
+    "path": "/home/juan/Procesos_SFTW/SIAAC/SIAAC/backend/test_images/vaca.jpg",
+    "sha256": "9b12afb165794c270f5b004a0abcbca81f96627c0ee3306a3a044b94f5a1e4d3",
+    "bytes": 73139,
+    "width": 640,
+    "height": 480,
+    "category": "existing_test_image"
+  },
+  {
+    "id": "capture",
+    "path": "/home/juan/Procesos_SFTW/SIAAC/SIAAC/hardware/esp32/diagnostics/validation-results/c0-consolidation-20261204-021642/capture.jpg",
+    "sha256": "f9689718370abaa3625b5644c76fcf3943505d330eed838464ca34d01dcfd820",
+    "bytes": 10065,
+    "width": 640,
+    "height": 480,
+    "category": "esp32_c0_vga"
+  }
+]
